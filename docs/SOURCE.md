@@ -1,6 +1,6 @@
 # Literary source and provenance
 
-The campaign uses Aleksis Kivi's Finnish *Seitsemän veljestä: kertomus*, Project Gutenberg ebook 11940. The prefatory note names the 1870 issue in four parts and the 1873 bound edition. The digital text carries an 1890 edition marker and credits Riikka Talonpoika, Tapio Riikonen and PG Distributed Proofreaders. [Current catalogue](https://www.gutenberg.org/ebooks/11940)
+The campaign uses Aleksis Kivi's Finnish _Seitsemän veljestä: kertomus_, Project Gutenberg ebook 11940. The prefatory note names the 1870 issue in four parts and the 1873 bound edition. The digital text carries an 1890 edition marker and credits Riikka Talonpoika, Tapio Riikonen and PG Distributed Proofreaders. [Current catalogue](https://www.gutenberg.org/ebooks/11940)
 
 ## Reproducible production snapshot
 

@@ -1,10 +1,485 @@
 import './styles.css';
-import { mountPlaceholder } from './placeholder';
-
-const root = document.querySelector<HTMLDivElement>('#app');
-
-if (!root) {
-  throw new Error('The application root #app is missing.');
+import { campaign } from './campaign';
+import { begin, walk, signal, type Walk } from './field';
+import { board, ensemble, landscape } from './print';
+import { bookmark, recover, read, write } from './save';
+import { hush, ring } from './sound';
+const root = document.querySelector<HTMLElement>('#app')!;
+const esc = (v: string) =>
+  v
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+const romans = [
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+  'IX',
+  'X',
+  'XI',
+  'XII',
+  'XIII',
+  'XIV',
+];
+let ci = 0,
+  si = 0,
+  stage: 'title' | 'play' | 'ending' | 'checkpoint' = 'title',
+  phase: 'act' | 'close' = 'act',
+  round = 0,
+  picked: number[] = [],
+  message = '',
+  fieldState: Walk | undefined;
+let saved = recover(read('save')),
+  persist = true,
+  overlay = '',
+  restoreFocus = '';
+let assist = read('assist') === 'on',
+  muted = read('mute') === 'on',
+  volume = Number(read('volume') ?? 0.45);
+if (!Number.isFinite(volume) || volume < 0 || volume > 1) volume = 0.45;
+const ch = () => campaign[ci]!,
+  scene = () => ch().scenes[si]!;
+function button(id: string, label: string, cls = '') {
+  return (
+    '<button type="button" class="' + cls + '" data-do="' + id + '">' + esc(label) + '</button>'
+  );
 }
-
-mountPlaceholder(root);
+const cv = (sel: string) => root.querySelector<HTMLCanvasElement>(sel)!;
+function tune(done = false) {
+  if (!muted) ring(done ? [293.66, 349.23, 440, 587.33] : [329.63], volume);
+}
+function mark(ended = false) {
+  saved = bookmark(ci, si, ended);
+  persist = write('save', JSON.stringify(saved));
+}
+function enter() {
+  stage = 'play';
+  phase = 'act';
+  round = 0;
+  picked = [];
+  message = '';
+  fieldState =
+    scene().action.kind === 'field'
+      ? begin(scene().action as Parameters<typeof begin>[0])
+      : undefined;
+  mark();
+  render(true);
+}
+function next() {
+  if (si + 1 < ch().scenes.length) {
+    si++;
+    enter();
+  } else if (ci + 1 < campaign.length) {
+    ci++;
+    si = 0;
+    enter();
+  } else {
+    stage = ch().id === '14' ? 'ending' : 'checkpoint';
+    if (stage === 'ending') mark(true);
+    render(true);
+  }
+}
+function finish(note: string) {
+  phase = 'close';
+  message = note;
+  tune(true);
+  render(true);
+}
+function drawing() {
+  const canvas = root.querySelector<HTMLCanvasElement>('.panorama');
+  if (canvas)
+    landscape(
+      canvas,
+      stage === 'title' ? 'farm' : stage === 'ending' ? 'feast' : scene().place,
+      stage === 'title' ? 1 : ci * 16 + si + 1,
+    );
+  if (root.querySelector('#cast')) ensemble(cv('#cast'), scene().lead);
+  if (root.querySelector('#land') && fieldState && scene().action.kind === 'field')
+    board(
+      cv('#land'),
+      scene().action as Parameters<typeof board>[1],
+      fieldState,
+      scene().lead,
+      assist,
+    );
+}
+function exercise() {
+  const s = scene(),
+    a = s.action;
+  if (phase === 'close')
+    return (
+      '<div class="consequence"><p>' +
+      esc(message) +
+      '</p><p>' +
+      esc(s.close) +
+      '</p>' +
+      button(
+        'next',
+        si + 1 < ch().scenes.length
+          ? 'Jatka matkaa →'
+          : ci + 1 < campaign.length
+            ? 'Seuraava luku →'
+            : ch().id === '14'
+              ? 'Päätä kertomus →'
+              : 'Päätä luku →',
+        'primary',
+      ) +
+      '</div>'
+    );
+  if (a.kind === 'field' && fieldState) {
+    const state = fieldState;
+    const label = a.clues[state.step]?.label ?? '';
+    return (
+      '<div class="maphead"><b>' +
+      esc(label) +
+      '</b><span>' +
+      String(state.step + 1) +
+      ' / ' +
+      String(a.clues.length) +
+      '</span></div><canvas id="land" role="img" aria-label="' +
+      esc(
+        'Maastokartta. ' +
+          scene().lead +
+          ' ruudussa ' +
+          String((state.at % 9) + 1) +
+          ', ' +
+          String(Math.floor(state.at / 9) + 1),
+      ) +
+      '"></canvas><div class="mapfoot">' +
+      (a.rule === 'relay'
+        ? 'Juoksijan kylmyys ' +
+          String(Math.min(state.cold, 5)) +
+          ' / 5 · Vaihda ratsastajia välillä.'
+        : a.rule === 'haul'
+          ? 'Ruskea kuorma · työnnä askel kerrallaan.'
+          : a.rule === 'danger'
+            ? 'Huutomerkki näyttää vaaran seuraavalla vuorolla.'
+            : a.rule === 'track'
+              ? esc(signal(a, state))
+              : 'Numero merkitsee seuraavaa kohdetta.') +
+      '</div><div class="keys">' +
+      (state.lost
+        ? button('retry', 'Yritä uudelleen', 'primary')
+        : ['left', 'up', 'down', 'right']
+            .map((k, i) => button(k, ['←', '↑', '↓', '→'][i]!))
+            .join('') +
+          button('use', a.rule === 'relay' ? 'Vaihda / tutki (E)' : 'Tutki (E)', 'primary') +
+          button('retry', 'Alusta')) +
+      '</div>'
+    );
+  }
+  if (a.kind === 'voices') {
+    const q = a.rounds[round]!;
+    return (
+      '<p class="question">' +
+      esc(q.prompt) +
+      '</p><div class="choices">' +
+      q.options.map(([l], i) => button('opt' + String(i), l)).join('') +
+      '</div>'
+    );
+  }
+  if (a.kind === 'letters') {
+    const t = a.tasks[round]!;
+    return (
+      '<p class="question">' +
+      esc(t.cue) +
+      '</p><p class="word">' +
+      (picked.length ? picked.map((i) => esc(t.pieces[i]!)).join(' · ') : '—') +
+      '</p><div class="keys">' +
+      t.pieces
+        .map((p, i) =>
+          picked.includes(i)
+            ? '<button disabled>' + esc(p) + '</button>'
+            : button('tile' + String(i), p),
+        )
+        .join('') +
+      button('undo', 'Pyyhi') +
+      '</div>'
+    );
+  }
+  return '';
+}
+function panel() {
+  const s = scene();
+  return (
+    '<div class="book"><article class="scene"><div class="eyebrow">' +
+    esc(ch().year) +
+    ' · ' +
+    romans[ci] +
+    '</div><h1 tabindex="-1">' +
+    esc(s.title) +
+    '</h1><p class="opening">' +
+    esc(s.opening) +
+    '</p><div class="picture"><canvas class="panorama" aria-hidden="true"></canvas></div><div class="caption"><span>' +
+    esc(s.lead) +
+    '</span><canvas id="cast" aria-label="Seitsemän veljestä"></canvas></div></article><section class="task"><div class="eyebrow">' +
+    (phase === 'act' ? 'Tehtävä' : 'Seuraus') +
+    '</div><h2>' +
+    esc(phase === 'act' ? s.objective : 'Matka jatkuu') +
+    '</h2><div id="exercise">' +
+    exercise() +
+    '</div><p role="status" id="feedback">' +
+    esc(phase === 'act' ? message : '') +
+    '</p></section></div>'
+  );
+}
+function render(focus = false) {
+  const title = stage === 'title';
+  const ending = stage === 'ending';
+  const header =
+    '<header><span class="brand">Jukola<span class="branddot">.</span></span><span class="byline">Aleksis Kiven <i>Seitsemän veljestä</i></span><nav>' +
+    (stage === 'play' ? button('book', 'Luvun muistikirja') : '') +
+    button('settings', title ? 'Asetukset' : 'Tauko ja asetukset') +
+    '</nav></header>';
+  const start =
+    '<section class="cover"><div class="eyebrow">Aleksis Kiven romaanin pohjalta</div><h1 tabindex="-1">Super Jukola Bros.</h1><p>Seitsemän veljestä. Yksi rapistuva talo. Metsä, johon mahtuu kokonainen elämä.</p><div class="keys">' +
+    (saved
+      ? button('resume', saved.ended ? 'Palaa päätökseen' : 'Jatka tallennuksesta', 'primary')
+      : '') +
+    button('start', saved ? 'Aloita alusta' : 'Aloita kertomus', saved ? '' : 'primary') +
+    '</div><canvas class="panorama" aria-label="Jukolan talo metsäisten mäkien keskellä"></canvas></section>';
+  const last =
+    '<section class="cover"><div class="eyebrow">' +
+    (ending ? 'Neljästoista luku · päätös' : 'Luvun päätös') +
+    '</div><h1 tabindex="-1">' +
+    (ending ? 'Jälleen yhdessä' : 'Luku on luettu') +
+    '</h1><p>' +
+    (ending
+      ? 'Jouluaamun kirkkomatkan jälkeen veljekset palaavat yhteiseen pöytään. Illan viimeinen hiillos hiipuu Jukolassa.'
+      : 'Pelattavat luvut päättyvät tähän. Matka jatkuu seuraavassa rakennusvaiheessa.') +
+    '</p><canvas class="panorama"></canvas>' +
+    button('home', 'Takaisin alkusivulle', 'primary') +
+    '</section>';
+  root.innerHTML =
+    header +
+    '<main>' +
+    (title ? start : stage === 'play' ? panel() : last) +
+    '</main><footer><span>' +
+    (stage === 'play'
+      ? 'Luku ' + romans[ci] + ' · ' + esc(ch().title)
+      : 'Seitsemän veljestä · Kirjallinen seikkailu') +
+    '</span><span>' +
+    (stage === 'play'
+      ? persist
+        ? 'Kohtauksen alku tallennettu'
+        : 'Tallennus ei onnistu tässä selaimessa'
+      : 'Kivi 1870 · Suomenkielinen sovitus') +
+    '</span></footer><dialog></dialog>';
+  drawing();
+  if (focus) root.querySelector<HTMLElement>('h1')?.focus();
+  if (overlay) dialog();
+}
+function updateAction(previous: string) {
+  const ex = document.querySelector<HTMLElement>('#exercise')!;
+  ex.innerHTML = exercise();
+  const feedback = document.querySelector<HTMLElement>('#feedback')!;
+  feedback.textContent = message;
+  if (fieldState && root.querySelector('#land'))
+    board(
+      cv('#land'),
+      scene().action as Parameters<typeof board>[1],
+      fieldState,
+      scene().lead,
+      assist,
+    );
+  const active =
+    ex.querySelector<HTMLButtonElement>('[data-do="' + previous + '"]') ??
+    ex.querySelector<HTMLButtonElement>('button:not([disabled])');
+  active?.focus({ preventScroll: true });
+}
+function dialog() {
+  const d = root.querySelector('dialog')!;
+  let body = '';
+  if (overlay === 'book')
+    body =
+      '<h2>Luvun muistikirja</h2>' +
+      ch()
+        .tales.map(([t, p]) => '<h3>' + esc(t) + '</h3><p>' + esc(p) + '</p>')
+        .join('');
+  else if (overlay === 'confirm')
+    body =
+      '<h2>Aloitetaanko alusta?</h2><p>Uusi kertomus korvaa vanhan tallennuksen.</p>' +
+      button('new', 'Aloita uusi kertomus');
+  else
+    body =
+      '<h2>' +
+      (stage === 'play' ? 'Tauko' : 'Asetukset') +
+      '</h2><p>Nuolinäppäimet liikuttavat. E tai välilyönti tutkii. Valitse vastaus sarkaimella ja Enterillä. Esc avaa tauon.</p><label><input id="assist" type="checkbox" ' +
+      (assist ? 'checked' : '') +
+      '> Tarina-apu – jäljet näkyvät ja vaara väistää</label><label><input id="mute" type="checkbox" ' +
+      (muted ? 'checked' : '') +
+      '> Mykistä</label><label>Äänenvoimakkuus <input id="volume" type="range" min="0" max="1" step=".05" value="' +
+      String(volume) +
+      '"></label><p>Kohtauksen alku tallentuu automaattisesti. Metsässä saat yrittää uudelleen.</p>' +
+      (stage === 'play' ? button('home', 'Palaa alkusivulle') : '') +
+      '<p class="credit">Teksti pohjautuu Aleksis Kiven romaaniin. Sovituksen kuvat, vuorosanat ja sävelet on tehty tätä peliä varten. <a href="https://www.gutenberg.org/ebooks/11940" target="_blank" rel="noreferrer">Alkuperäisteos ↗</a></p>';
+  d.innerHTML = body + button('back', overlay === 'confirm' ? 'Peruuta' : 'Sulje', 'primary');
+  if (!d.open) d.showModal();
+  d.oncancel = (e) => {
+    e.preventDefault();
+    back();
+  };
+}
+function openDialog(kind: string) {
+  restoreFocus = (document.activeElement as HTMLElement | null)?.dataset.do ?? '';
+  overlay = kind;
+  hush();
+  dialog();
+}
+function back() {
+  overlay = '';
+  root.querySelector('dialog')?.close();
+  if (stage === 'play' && fieldState) drawing();
+  root.querySelector<HTMLElement>('[data-do="' + restoreFocus + '"]')?.focus();
+}
+function act(id: string) {
+  if (id === 'back') {
+    back();
+    return;
+  }
+  if (id === 'settings' || id === 'book') {
+    openDialog(id);
+    return;
+  }
+  if (id === 'home') {
+    overlay = '';
+    stage = 'title';
+    render(true);
+    return;
+  }
+  if (id === 'start' && saved) {
+    openDialog('confirm');
+    return;
+  }
+  if (id === 'start' || id === 'new') {
+    ci = 0;
+    si = 0;
+    overlay = '';
+    enter();
+    tune();
+    return;
+  }
+  if (id === 'resume' && saved) {
+    ci = campaign.findIndex((c) => c.id === saved!.chapter);
+    si = ch().scenes.findIndex((s) => s.id === saved!.scene);
+    if (saved.ended) {
+      stage = 'ending';
+      render(true);
+    } else enter();
+    return;
+  }
+  if (stage !== 'play' || overlay) return;
+  if (id === 'next' && phase === 'close') {
+    next();
+    return;
+  }
+  if (phase !== 'act') return;
+  const a = scene().action;
+  if (a.kind === 'field' && fieldState) {
+    fieldState = id === 'retry' ? begin(a) : walk(a, fieldState, id, assist);
+    message = fieldState.note;
+    if (fieldState.done) {
+      finish(message);
+      return;
+    }
+    if (id === 'use') tune();
+  }
+  if (a.kind === 'voices' && id.startsWith('opt')) {
+    const i = Number(id.slice(3)),
+      q = a.rounds[round]!;
+    message = q.options[i]![1];
+    if (q.accept.includes(i)) {
+      round++;
+      if (round === a.rounds.length) {
+        finish(message);
+        return;
+      }
+      tune();
+    }
+  }
+  if (a.kind === 'letters') {
+    const task = a.tasks[round]!;
+    if (id === 'undo') {
+      picked = [];
+      message = 'Aloita rivi uudestaan.';
+    }
+    if (id.startsWith('tile')) {
+      const i = Number(id.slice(4));
+      if (task.pieces[i] !== task.answer[picked.length]) {
+        message = 'Kuuntele alku uudelleen: ' + task.answer.slice(0, picked.length + 1).join(' · ');
+        picked = [];
+      } else {
+        picked.push(i);
+        message = '';
+        tune();
+        if (picked.length === task.answer.length) {
+          message = task.reply;
+          round++;
+          picked = [];
+          if (round === a.tasks.length) {
+            finish(message);
+            return;
+          }
+        }
+      }
+    }
+  }
+  updateAction(id);
+}
+root.addEventListener('click', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-do]');
+  if (el) act(el.dataset.do!);
+});
+root.addEventListener('change', (e) => {
+  const el = e.target as HTMLInputElement;
+  if (el.id === 'assist') {
+    assist = el.checked;
+    write('assist', assist ? 'on' : 'off');
+  }
+  if (el.id === 'mute') {
+    muted = el.checked;
+    write('mute', muted ? 'on' : 'off');
+    if (muted) hush();
+    else tune();
+  }
+  if (el.id === 'volume') {
+    volume = Number(el.value);
+    write('volume', String(volume));
+    tune();
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (overlay) return;
+  if (e.key === 'Escape') {
+    openDialog('settings');
+    return;
+  }
+  if (stage !== 'play' || phase !== 'act' || scene().action.kind !== 'field') return;
+  const k: Record<string, string> = {
+    ArrowLeft: 'left',
+    ArrowRight: 'right',
+    ArrowUp: 'up',
+    ArrowDown: 'down',
+    a: 'left',
+    d: 'right',
+    w: 'up',
+    s: 'down',
+    e: 'use',
+    ' ': 'use',
+  };
+  const id = k[e.key];
+  if (id && (e.key !== ' ' || !(e.target instanceof HTMLButtonElement))) {
+    e.preventDefault();
+    act(id);
+  }
+});
+window.addEventListener('blur', () => {
+  if (stage === 'play' && !overlay) openDialog('settings');
+});
+render();
