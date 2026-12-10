@@ -17,3 +17,5 @@ All fourteen source dossiers are now on the branch. Six independent readers cove
 - Chapter 05, draft `4717d11` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
 
 - Chapter 06, draft `13c378f` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
+
+- Chapter 07, draft `191a47a` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
