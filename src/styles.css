@@ -376,3 +376,18 @@ a {
   background: #8c442b;
   box-shadow: 0 40px #8c442b;
 }
+.ledge {
+  background: #777e6d;
+  color: #fff4d6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  margin: 1.4rem 0;
+  border-radius: 48% 45% 12% 9%/20% 17% 10% 12%;
+  border-bottom: 7px solid #546254;
+}
+.ledge span {
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+}

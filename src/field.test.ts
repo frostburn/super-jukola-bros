@@ -21,3 +21,12 @@ it('hazard freezes a failed run and story assistance lets the same move pass', (
   expect(walk(f, s, 'right', true).lost).toBe(false);
   expect(begin(f).at).toBe(0);
 });
+it('changes riders before the cold limit and keeps a blocked cargo push in place', () => {
+  const relay: Field = { ...f, rule: 'relay', rows: ['@.......1'] };
+  const cold = { ...begin(relay), at: 1, cold: 5 };
+  expect(walk(relay, cold, 'right', false).lost).toBe(true);
+  const rotated = walk(relay, cold, 'use', false);
+  expect(walk(relay, rotated, 'right', false).lost).toBe(false);
+  const cart: Field = { ...f, rule: 'haul', rows: ['@$#1.....'] };
+  expect(walk(cart, begin(cart), 'right', false)).toMatchObject({ at: 0, box: 1 });
+});

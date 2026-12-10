@@ -19,25 +19,27 @@ export const chapter: Chapter = {
   ],
   scenes: [
     {
+      id: 'otteen-varassa',
+      title: 'Kaksi otetta kivellä',
+      place: 'rock',
+      lead: 'Juhani',
+      opening:
+        'Neljäs päivä. Lauri on pitänyt konttinsa, mutta Tuomas ottaa viinan pois. Lauri tanssii, Timo on pudota. Juhani lausuu tuomion ja kauhistuu kun Tuomas käy panemaan sitä täytäntöön.',
+      objective: 'Pidä Lauri ja Tuomas turvassa samalla kapealla kivellä.',
+      action: { kind: 'ledge' },
+      close: 'Lauri vaipuu uneen. Tällä kertaa yhteinen laki olisi vienyt heiltä veljen.',
+    },
+    {
       id: 'reuna',
       title: 'Liian pieni kivi',
       place: 'rock',
       lead: 'Juhani',
       opening:
-        'Neljäntenä päivänä härät vartioivat yhä. Laurin viinakontti on ainoa mukana. Tuomas ottaa sen pois. Humalainen Lauri tekee pilaa kaikista, vaikka Juhanista on tehty päällikkö.',
-      objective: 'Pidä veljet kivellä silloinkin, kun oma laki pettää.',
+        'Suojattuaan Laurin veljet jäävät kuuntelemaan härkiä. Nälkä kasvaa ja taivas tummenee. Eero katsoo alas kiveltä.',
+      objective: 'Kuuntele viimeinen ehdotus ennen peruuttamatonta ratkaisua.',
       action: {
         kind: 'voices',
         rounds: [
-          {
-            prompt:
-              'Lauri horjahtaa tanssiessaan ja Timo on pudota. Juhani lausuu tuomion. Tuomas aikoo toteuttaa sen. Kenen käteen tartut?',
-            options: [
-              ['Laurin', 'Saat Laurin pysymään reunalla. Toiset käyvät Tuomaaseen kiinni.'],
-              ['Tuomaan', 'Juhani itsekin huutaa seis. Viisi veljeä estää tuomion.'],
-            ],
-            accept: [0, 1],
-          },
           {
             prompt:
               'Lauri nukkuu. Eero huomaa elävän lihan ympärillä, Timo muistaa kontissa olevat tarvikkeet. Mitä Aapo pyytää vielä tekemään?',
@@ -64,7 +66,7 @@ export const chapter: Chapter = {
       place: 'night',
       lead: 'Eero',
       opening:
-        'Eero vie yöllä sanan voudille. Viertolan isäntä saapuu. Veljesten on pidettävä huoli lihasta sillä aikaa kun omistaja ratkaisee, mitä tehdä.',
+        'Eero vie yöllä sanan voudille. Viertolan isäntä saapuu: hänen härkänsä olivat aidatulla maalla. Veljesten on pidettävä huoli lihasta sillä aikaa kun omistaja ratkaisee, mitä tehdä.',
       objective: 'Jaa vahtivuorot pareiksi. Edellisen vuoron miehet tarvitsevat lepoa.',
       action: {
         kind: 'crew',

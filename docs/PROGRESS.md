@@ -35,3 +35,5 @@ All fourteen source dossiers are now on the branch. Six independent readers cove
 - Chapter 14, draft `151340e` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
 
 Whole-game pass 1 repaired causal gaps around the cabin rescue and the kurra match. The complete revised campaign reached the ending, then reloaded it in production Chromium. The passage registers are being reconciled with script changes. See QUALITY.md. Next: whole-game clarity/challenge and presentation passes, release/subdirectory checks and source audit closeout.
+
+Whole-game pass 2 added a recoverable physical rescue at Hiidenkivi and a save boundary after completed challenges. A fresh ordinary-control run included a deliberate failed hold, restart, successful rescue, consequence reload and final Christmas. Five unit checks and both production Chromium scenarios passed.

@@ -28,7 +28,7 @@ export type Scene = {
   opening: string;
   objective: string;
   lead: string;
-  action: Field | Conversation | Verse | Crew | Ditches | { kind: 'kurra' };
+  action: Field | Conversation | Verse | Crew | Ditches | { kind: 'kurra' } | { kind: 'ledge' };
   close: string;
 };
 export type Chapter = {

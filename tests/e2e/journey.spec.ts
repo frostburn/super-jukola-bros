@@ -81,6 +81,14 @@ test('ordinary controls connect every published chapter and restore a scene chec
             resting = team.map((p) => p.i);
           }
         }
+        if (a.kind === 'ledge') {
+          for (const side of [0, 0])
+            await page.locator('[data-do="hold' + String(side) + '"]').click();
+          await expect(page.getByRole('status')).toContainText('samalle reunalle');
+          await page.getByRole('button', { name: 'Yritä uudelleen' }).click();
+          for (const side of [1, 0, 1, 0, 1])
+            await page.locator('[data-do="hold' + String(side) + '"]').click();
+        }
         if (a.kind === 'kurra') {
           for (let hit = 0; hit < 2; hit++) {
             await page.waitForFunction(() => {
@@ -105,6 +113,11 @@ test('ordinary controls connect every published chapter and restore a scene chec
           }
         }
         await expect(page.getByText(s.close, { exact: true })).toBeVisible();
+        if (i === 0 && chapter.id === '08') {
+          await page.reload();
+          await page.getByRole('button', { name: 'Jatka tallennuksesta' }).click();
+          await expect(page.getByText(s.close, { exact: true })).toBeVisible();
+        }
         await page.locator('[data-do="next"]').click();
       }
     });

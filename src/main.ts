@@ -1,4 +1,5 @@
 import './styles.css';
+import { helpers, catchBrother } from './ledge';
 import { drained, irrigated, turnTile } from './ditches';
 import { strength } from './cooperation';
 import { campaign } from './campaign';
@@ -81,7 +82,7 @@ function tune(done = false) {
   if (!muted) ring(done ? [293.66, 349.23, 440, 587.33] : [329.63], volume);
 }
 function mark(ended = false) {
-  saved = bookmark(ci, si, ended);
+  saved = bookmark(ci, si, ended, phase === 'close' ? message : null);
   persist = write('save', JSON.stringify(saved));
 }
 function enter() {
@@ -98,6 +99,7 @@ function enter() {
       : undefined;
   const activity = scene().action;
   if (activity.kind === 'ditches') picked = [...activity.tiles];
+  if (activity.kind === 'ledge') picked = [0, 0];
   mark();
   render(true);
 }
@@ -118,6 +120,7 @@ function next() {
 function finish(note: string) {
   phase = 'close';
   message = note;
+  mark();
   tune(true);
   render(true);
 }
@@ -201,6 +204,26 @@ function exercise() {
             .join('') +
           button('use', a.rule === 'relay' ? 'Vaihda / tutki (E)' : 'Tutki (E)', 'primary') +
           button('retry', 'Alusta')) +
+      '</div>'
+    );
+  }
+  if (a.kind === 'ledge') {
+    const lost = round < 0;
+    return (
+      '<div class="ledge"><b>Lauri</b><span>' +
+      '●'.repeat(picked[0] ?? 0) +
+      ' · ' +
+      '●'.repeat(picked[1] ?? 0) +
+      '</span><b>Tuomas</b></div><p>' +
+      (lost
+        ? 'Ote lipesi. Kaikki ovat vielä kivellä.'
+        : esc(helpers[round] ?? '') +
+          ' ehtii nyt tueksi. Pidä molemmat otteet enintään yhden askeleen päässä toisistaan. Lauri tarvitsee kaksi tukijaa, Tuomas kolme.') +
+      '</p><div class="keys">' +
+      (lost
+        ? button('ledgeReset', 'Yritä uudelleen', 'primary')
+        : button('hold0', 'Tue Lauria (' + String(picked[0]) + '/2)') +
+          button('hold1', 'Pidätä Tuomasta (' + String(picked[1]) + '/3)')) +
       '</div>'
     );
   }
@@ -383,13 +406,16 @@ function render(focus = false) {
     '</span><span>' +
     (stage === 'play'
       ? persist
-        ? 'Kohtauksen alku tallennettu'
+        ? 'Kohtaus tallennettu'
         : 'Tallennus ei onnistu tässä selaimessa'
       : 'Kivi 1870 · Suomenkielinen sovitus') +
     '</span></footer><dialog></dialog>';
   drawing();
   startAim();
-  if (focus) root.querySelector<HTMLElement>('h1')?.focus();
+  if (focus)
+    root
+      .querySelector<HTMLElement>(stage === 'play' && phase === 'close' ? '[data-do=next]' : 'h1')
+      ?.focus();
   if (overlay) dialog();
 }
 function updateAction(previous: string) {
@@ -428,13 +454,13 @@ function dialog() {
     body =
       '<h2>' +
       (stage === 'play' ? 'Tauko' : 'Asetukset') +
-      '</h2><p>Nuolinäppäimet liikuttavat. E tai välilyönti tutkii. Valitse vastaus sarkaimella ja Enterillä. Esc avaa tauon.</p><label><input id="assist" type="checkbox" ' +
+      '</h2><p>Nuolinäppäimet liikuttavat. E tutkii. Valitse vastaus sarkaimella ja Enterillä. Esc avaa tauon.</p><label><input id="assist" type="checkbox" ' +
       (assist ? 'checked' : '') +
       '> Tarina-apu – jäljet näkyvät ja vaara väistää</label><label><input id="mute" type="checkbox" ' +
       (muted ? 'checked' : '') +
       '> Mykistä</label><label>Äänenvoimakkuus <input id="volume" type="range" min="0" max="1" step=".05" value="' +
       String(volume) +
-      '"></label><p>Kohtauksen alku tallentuu automaattisesti. Metsässä saat yrittää uudelleen.</p>' +
+      '"></label><p>Kohtauksen alku ja saavutettu seuraus tallentuvat automaattisesti. Metsässä saat yrittää uudelleen.</p>' +
       (stage === 'play' ? button('home', 'Palaa alkusivulle') : '') +
       '<p class="credit">Teksti pohjautuu Aleksis Kiven romaaniin. Sovituksen kuvat, vuorosanat ja sävelet on tehty tätä peliä varten. <a href="https://www.gutenberg.org/ebooks/11940" target="_blank" rel="noreferrer">Alkuperäisteos ↗</a></p>';
   d.innerHTML = body + button('back', overlay === 'confirm' ? 'Peruuta' : 'Sulje', 'primary');
@@ -453,9 +479,8 @@ function openDialog(kind: string) {
 function back() {
   overlay = '';
   root.querySelector('dialog')?.close();
-  if (stage === 'play' && phase === 'act' && scene().action.kind === 'kurra')
-    updateAction('strike');
-  if (stage === 'play' && fieldState) drawing();
+  if (stage === 'play' && phase === 'act') updateAction(restoreFocus);
+
   root.querySelector<HTMLElement>('[data-do="' + restoreFocus + '"]')?.focus();
 }
 function act(id: string) {
@@ -491,6 +516,12 @@ function act(id: string) {
     if (saved.ended) {
       stage = 'ending';
       render(true);
+    } else if (saved.outcome !== null) {
+      stage = 'play';
+      phase = 'close';
+      message = saved.outcome;
+      fieldState = undefined;
+      render(true);
     } else enter();
     return;
   }
@@ -511,6 +542,34 @@ function act(id: string) {
     if (a.rule === 'track' && !muted && (id === 'use' || fieldState.note) && fieldState.step > 0)
       ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume);
     else if (id === 'use') tune();
+  }
+  if (a.kind === 'ledge') {
+    if (id === 'ledgeReset') {
+      round = 0;
+      picked = [0, 0];
+      message = 'Etsikää tukeva asento.';
+    }
+    if (id.startsWith('hold') && round >= 0) {
+      const side = Number(id.slice(4));
+      if (picked[side]! >= (side === 0 ? 2 : 3)) message = 'Tällä puolella on jo tarpeeksi väkeä.';
+      else {
+        const result = catchBrother(picked, side);
+        picked = result.next;
+        if (result.slipped && !assist) {
+          round = -1;
+          message = 'Kaikki paino siirtyi samalle reunalle.';
+        } else {
+          message =
+            helpers[round]! + (side === 0 ? ' saa Laurista otteen.' : ' pitää Tuomasta aloillaan.');
+          round++;
+          tune();
+          if (round === helpers.length) {
+            finish('Viisi veljeä saa molemmat turvaan. Juhani peruu hirveän käskynsä.');
+            return;
+          }
+        }
+      }
+    }
   }
   if (a.kind === 'kurra') {
     if (id === 'aim') aim = ((Math.round(aim * 10) + 1) % 11) / 10;

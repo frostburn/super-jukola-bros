@@ -73,7 +73,7 @@ export const chapter: Chapter = {
         ],
       },
       close:
-        'Simeoni kertoo kuusta ja saapasnahkatornista. Juhani ja Timo rikkovat viinapannun. Kirkkoon lähdetään epävarmana viikonpäivästä.',
+        'Simeoni kertoo kuusta ja saapasnahkatornista. Juhani ja Timo rikkovat viinapannun. Veljet lähtevät kirkkoon varmoina siitä, että on sunnuntai.',
     },
     {
       id: 'tammisto',

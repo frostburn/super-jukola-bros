@@ -10,7 +10,7 @@ export const chapter: Chapter = {
     ],
     [
       'Myyrä ja aapinen',
-      'Lauri etsii metsästä veistopuuta ja nukahtaa. Unessa hän on myyrä ja katsoo puusta, kun rovasti ja veljet lyövät punaisella aapisella kiekkoa häräntaljoilla. Myrsky vie pelaajat mennessään. Myöhemmin Lauri kertoo tämän unen veljilleen.',
+      'Lauri etsii metsästä veistopuuta ja nukahtaa. Unessa hän on myyrä ja katsoo puusta, kun rovasti ja veljet lyövät punaista aapista kiekkona häräntaljoilla. Myrsky vie pelaajat mennessään. Myöhemmin Lauri kertoo tämän unen veljilleen.',
     ],
     [
       'Kasakat ja laulu',
