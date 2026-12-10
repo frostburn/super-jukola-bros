@@ -46,3 +46,9 @@ Evidence or experiment:
 Consequences and cost:
 When to revisit:
 ```
+
+## D005 — A turn-based illustrated campaign
+
+The childhood search in chapter I provides a bounded first slice. The player searches for smoke, a voice and a camp inside a small landscape. A turn is a step or an inspection. Literary exchanges use persistent, keyboard-focusable DOM controls. Canvas 2D supplies an original landscape and figures without an engine dependency. This makes listening, tracing clues and helping a slower brother possible at the player's pace. A turn-based route has less physical immediacy than continuous movement, so pressure episodes must change the situation with each move. Reassess after the first slice.
+
+Save versioned chapter and scene IDs at stable boundaries. Reopening an unfinished scene restarts its local challenge. Preserve completed encounters and settings separately. Keep the field, its rules, and the chapter scripts independent.
