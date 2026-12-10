@@ -16,3 +16,5 @@ Independent Finnish source readers reviewed all fourteen chapters in the archive
 The chapter scripts in src/chapters contain original Finnish dialogue and staging. A chapter's numbered source dossier is the reference for that entire script. Grid distances, turn budgets, cooperative tasks and response options are adaptation inventions. The chapter notebook frames retellings separately from events in the brothers' lives. The childhood search makes the mother playable and leaves the infant Eero at home. See PROGRESS.md for tested builds.
 
 - [02 source dossier](chapters/02.md) → [playable script](../src/chapters/02.ts), verified through ordinary browser inputs on `7e83139`. See progression evidence in PROGRESS.md.
+
+- [03 source dossier](chapters/03.md) → [playable script](../src/chapters/03.ts), verified through ordinary browser inputs on `768dee1`. See progression evidence in PROGRESS.md.

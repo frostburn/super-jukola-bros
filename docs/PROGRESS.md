@@ -9,3 +9,5 @@ Pinned Gutenberg 11940 and established chapter-relative paragraph numbers in SOU
 All fourteen source dossiers are now on the branch. Six independent readers covered I–III, IV–V, VI–VII, VIII–IX, X–XII and XIII–XIV respectively, reading 2,726 narrative paragraphs in total (XIV §97 is electronic metadata). Chapter I draft was pushed at `14476e0` before testing. First check identified one ESLint assignment in the settings dialog for correction.
 
 - Chapter 02, draft `7e83139` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
+
+- Chapter 03, draft `768dee1` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
