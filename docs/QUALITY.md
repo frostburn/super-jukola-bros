@@ -1,0 +1,90 @@
+# Quality process and taste harness
+
+This document is a specification for the future evaluation loop. The starter contains ordinary development checks; it does not yet contain a working aesthetic evaluator or evidence that the game is enjoyable.
+
+## Keep four questions separate
+
+| Question                                | Appropriate evidence                                                               | What it cannot establish                      |
+| --------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- |
+| Does the software work?                 | Type checks, focused unit tests, browser scenarios, errors, save round-trips       | Whether the episode is engaging               |
+| Does the adaptation fit the text?       | Source passages, chapter inventory, character and event review                     | Whether a faithful scene plays well           |
+| Can a player understand and control it? | Actual input, visible feedback, retry and progression checks                       | Whether a clean interaction has depth         |
+| Is it worth playing?                    | Compared alternatives, representative play sessions, pacing and audiovisual review | Universal taste or guaranteed human enjoyment |
+
+Build objective checks around genuine failure modes. Keep judgments about taste attached to an observable scene or comparison rather than a floating number.
+
+## The refinement loop
+
+For each substantial episode or weak subsystem:
+
+1. **Name the intended experience.** Describe the action, decision, emotion, or comic reversal the player should encounter. Include the relevant source anchor and a short success scenario.
+2. **Play the current version.** Exercise the ordinary controls and observe timing, feedback, failures, recovery, and progression. Record a reproducible setup and the most consequential weakness.
+3. **Try a meaningful alternative.** Change the interaction, pacing, information, staging, or feedback. Cosmetic tweaks count only when they address a demonstrated presentation problem.
+4. **Compare under the same conditions.** Preserve a prior build, clip, screenshot sequence, or suitable trace. Use the same episode, input scenario, difficulty, and viewport. Label review as independent only if it actually is.
+5. **Choose and explain.** Keep the version that better supports the stated experience, or retain an unresolved question when evidence is weak. Check adjacent scenes and source fidelity for regressions.
+6. **Record the result and continue.** Update a concise experiment entry and the progress file. Avoid repeating a settled comparison without a new reason.
+
+Use at least two substantive candidates when improving the first representative slice and when a major interaction remains unsatisfying. Do not multiply variants merely to consume tokens.
+
+## Useful review prompts
+
+- What does the player actually do during this episode, and what can they learn or improve at?
+- Can an unfamiliar player infer the immediate objective and see why an action succeeded or failed?
+- Does the episode change the situation or the brothers' relationships, or merely fill time?
+- Are the brothers distinguishable when their labels are hidden? If not, which behavior, voice, or reaction is missing?
+- Is the source's humor present in timing, consequences, and character, as well as in dialogue?
+- Where do movement, dialogue, camera, animation, sound, or menu handling fight the player's intention?
+- Does challenge come from a readable situation and useful choices? Is repetition serving mastery or compensating for missing content?
+- Does this scene still belong to the same game as the preceding and following scenes?
+- What evidence would convince a skeptical reviewer that this particular change helped?
+
+## Measurements and their limits
+
+Metrics can flag issues such as lost inputs, long waits, excessive retries, missing source entries, repeated dialogue, load times, and save failures. Set any thresholds after measuring the actual interaction and target machine. Record the scenario and measurement method.
+
+Avoid optimizing chapter count, dialogue volume, feature count, screenshot beauty, or a model's aggregate “fun score” as the primary objective. A map with fourteen unlocked buttons does not establish narrative coverage. A test that teleports to the ending does not establish ordinary completion. A high diversity score can reward incoherence.
+
+Use a small vector of written findings—source fidelity, interaction, clarity, pacing, audiovisual cohesion—instead of averaging away a critical failure. Numerical ratings are optional aids; preserve the explanation, disagreement, and uncertainty. A second agent's opinion is useful, but it does not replace human player evidence when that is unavailable.
+
+## Whole-game gates
+
+### Before expanding beyond the first slice
+
+The slice has a playable beginning and end, a comprehensible central interaction, failure/retry behavior where relevant, and consequences that support the novel. It runs in a real browser. Its weakest major element has been compared with an alternative. Shared systems have a demonstrated purpose.
+
+### Before the final refinement passes
+
+The complete narrative is traversable using ordinary inputs. Every major source entry has an implemented or explicitly justified treatment. Remaining rough edges are listed. Do not begin an endless beauty pass on one chapter while later chapters are absent.
+
+### Three passes after full narrative completion
+
+| Pass                       | Primary questions                                                                           | Required record                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1. Progression and pacing  | Can the whole story be completed? Where does it stall, repeat, rush, or obscure motivation? | Playthrough route, defects, changes, retest                    |
+| 2. Interaction and clarity | Do controls, challenge, feedback, saves, retries, and assistance work together?             | Representative scenarios, before/after findings, regressions   |
+| 3. Cohesion and character  | Do art, sound, staging, humor, and brother personalities support one adaptation?            | Scene comparisons, source review, final asset/provenance check |
+
+Each pass must include changes justified by its findings. If a candidate fix does not help, record the rejection and choose a different concrete weakness. Fix material defects instead of arguing them into “accepted limitations.” Stop when the finite completion contract is satisfied.
+
+### Final release evidence
+
+Retain the production build or commit identity; supported browser and viewport; complete playthrough route; source coverage audit; save/reload and ending checks; automated check results; refinement findings; credits and asset provenance; and a precise list of minor limitations. Do not claim audio listening, cross-browser testing, accessibility validation, or human playtesting that did not occur.
+
+## Experiment record template
+
+Keep entries in this document until their volume justifies a dedicated directory.
+
+```text
+Experiment ID / episode / build:
+Source anchor and intended player experience:
+Observed weakness and reproduction steps:
+Candidate A / candidate B:
+Shared scenario and evaluation method:
+Reviewer(s), and whether independent:
+Observations, including disagreement or uncertainty:
+Decision and reason:
+Regression/source-fidelity check:
+Follow-up, if any:
+```
+
+**Initial experiment history:** none. The placeholder has not been evaluated as gameplay.

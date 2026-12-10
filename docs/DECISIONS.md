@@ -1,0 +1,48 @@
+# Decision record
+
+Record decisions that change the implementation direction, the adaptation, or the user's expectations. Do not log every variable name. Entries below describe the starter, not promises about unbuilt systems.
+
+## D001 — A small TypeScript browser starter
+
+**Status:** accepted for the starter.
+
+Use TypeScript and Vite with a static build. Begin with ordinary browser UI and no frontend framework or game engine dependency. The requested deliverable is a placeholder, and the future game's rendering and simulation needs have not yet been proved by a playable slice.
+
+**Consequence:** the first full-game milestone must choose its rendering approach using a real scene. A canvas/WebGL engine, DOM menus, or a combination may be added without user approval when the choice is documented and supports the goal.
+
+## D002 — Finnish-first, desktop-browser delivery
+
+**Status:** accepted product constraint.
+
+The original Finnish novel is the source authority. Player-facing language is primarily Finnish. Build for single-player desktop-browser use with keyboard support, readable menus, local progress, and a static distributable. Wider device support and translation can be considered after the core experience works.
+
+**Consequence:** the initial release needs neither a backend nor an account. Controls, save behavior, viewport support, and actual tested browsers must become explicit as gameplay develops.
+
+## D003 — Coherent adventure with episode-specific interactions
+
+**Status:** proposed; refine after source analysis and the first slice.
+
+Use a shared world, cast, input vocabulary, and progression. Select different interactions for different literary situations while reusing foundations. Avoid committing to fourteen unrelated games or a single repeated task that merely changes its caption.
+
+**Consequence:** the adaptation inventory drives content, and every new subsystem needs a clear contribution to a significant episode. Condensation and connective inventions require recorded reasons.
+
+## D004 — Full-game goal is separate from the starter delivery
+
+**Status:** accepted workflow constraint.
+
+The initial work ends at a verified placeholder and repository handoff. `GOAL.md` becomes the implementation assignment when the user starts or resumes it in their Codex environment.
+
+**Consequence:** neither the starter screen nor this repository claims a game has been completed. Progress documents must distinguish instructions, plans, implemented content, and verified results. Budget resets and goal documents do not by themselves guarantee a future execution schedule.
+
+## New decision template
+
+```text
+D005 — Short decision title
+Status: proposed | accepted | superseded by D...
+Context and concrete problem:
+Options considered:
+Decision and reason:
+Evidence or experiment:
+Consequences and cost:
+When to revisit:
+```
