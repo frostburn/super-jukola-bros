@@ -21,3 +21,32 @@ test('enter, search, pause and resume the production game with the keyboard', as
   await expect(page.locator('html')).toHaveAttribute('lang', 'fi');
   expect(errors).toEqual([]);
 });
+
+test('settings persist and cancelling a restart keeps the bookmark', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Aloita kertomus' }).click();
+  await page.getByRole('button', { name: 'Tauko ja asetukset' }).click();
+  await page.getByLabel('Mykistä', { exact: true }).check();
+  await page.getByLabel('Tarina-apu', { exact: false }).check();
+  for (const name of ['Äänenvoimakkuus', 'Musiikki', 'Tehosteet']) {
+    await page.getByRole('slider', { name, exact: true }).focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowRight');
+  }
+  await expect(page.getByRole('link', { name: /Alkuperäisteos/ })).toHaveAttribute(
+    'href',
+    'https://www.gutenberg.org/ebooks/11940',
+  );
+  await page.getByRole('button', { name: 'Palaa alkusivulle' }).click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Asetukset', exact: true }).click();
+  await expect(page.getByLabel('Mykistä', { exact: true })).toBeChecked();
+  await expect(page.getByLabel('Tarina-apu', { exact: false })).toBeChecked();
+  for (const name of ['Äänenvoimakkuus', 'Musiikki', 'Tehosteet'])
+    await expect(page.getByRole('slider', { name, exact: true })).toHaveValue('0.05');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Aloita alusta' }).click();
+  await page.getByRole('button', { name: 'Peruuta' }).click();
+  await page.getByRole('button', { name: 'Jatka tallennuksesta' }).click();
+  await expect(page.getByRole('heading', { name: 'Kuusi karkulaista' })).toBeVisible();
+});

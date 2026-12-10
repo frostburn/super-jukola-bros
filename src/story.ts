@@ -8,7 +8,6 @@ export type Field = {
   rows: string[];
   clues: Clue[];
   rule?: 'track' | 'danger' | 'relay' | 'haul';
-  cargo?: string;
   hazard?: string;
 };
 export type Exchange = {
@@ -80,16 +79,4 @@ export function field(
     },
     close,
   };
-}
-export function letters(
-  id: string,
-  title: string,
-  place: Place,
-  lead: string,
-  opening: string,
-  objective: string,
-  tasks: Verse['tasks'],
-  close: string,
-): Scene {
-  return { id, title, place, lead, opening, objective, action: { kind: 'letters', tasks }, close };
 }

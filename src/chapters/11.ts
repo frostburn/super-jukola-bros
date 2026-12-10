@@ -64,7 +64,7 @@ export const chapter: Chapter = {
         ],
       },
       close:
-        'Kolmen päivän vartion ja Aapon kylämatkan jälkeen sotilastakki saa jäädä. Kyöstin kautta kuuluu rovastin toive: oppisivatpa lukemaan. Riista vähenee. Nyt veljet tahtovat sekä pellon että aapisen.',
+        'Kolmen päivän vartion ja Aapon kylämatkan jälkeen sotilastakki saa jäädä. Aapo kertoo, mitä rovasti sanoi Härkämäelle: oppisivatpa veljet lukemaan. Riista vähenee. Nyt veljet tahtovat sekä pellon että aapisen.',
     },
     {
       id: 'opettaja',

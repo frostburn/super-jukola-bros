@@ -52,3 +52,11 @@ When to revisit:
 The childhood search in chapter I provides a bounded first slice. The player searches for smoke, a voice and a camp inside a small landscape. A turn is a step or an inspection. Literary exchanges use persistent, keyboard-focusable DOM controls. Canvas 2D supplies an original landscape and figures without an engine dependency. This makes listening, tracing clues and helping a slower brother possible at the player's pace. A turn-based route has less physical immediacy than continuous movement, so pressure episodes must change the situation with each move. Reassess after the first slice.
 
 Save versioned chapter and scene IDs at stable boundaries. Reopening an unfinished scene restarts its local challenge. Preserve completed encounters and settings separately. Keep the field, its rules, and the chapter scripts independent.
+
+## D006 — A compact, authored route across fourteen chapters
+
+The childhood slice supported a scene-based campaign. Use turn-based fields for tracking, loads, relays and danger. Use crew allocation, syllables, connected ditches, a balanced rescue, a timed disc stroke and short exchanges where their actions fit the episode. Authored outcomes preserve the novel. Story assistance removes exposure failures and gives direct clues and manual timing. The game has a finite series of short situations; the design document's multi-hour estimate was provisional. Reading the optional notebooks adds time without gating the journey.
+
+## D007 — Stage and sound from local assets
+
+Keep the original Canvas 2D paper-and-ink landscape, sprite silhouettes, animated details and Web Audio score in TypeScript. Repeated places acquire different actors, props and seasonal details. The second version of the bookmark adds solved encounters and reads version 1 saves. Browser storage failure leaves the campaign playable and displays a save warning. The release runs from a static subdirectory with no URL router.

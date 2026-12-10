@@ -1,6 +1,6 @@
 # Quality process and taste harness
 
-This document is a specification for the future evaluation loop. The starter contains ordinary development checks; it does not yet contain a working aesthetic evaluator or evidence that the game is enjoyable.
+The review procedure below was used during production. The experiment records and three whole-game passes follow it.
 
 ## Keep four questions separate
 
@@ -119,3 +119,13 @@ The pass-1 ordinary route showed that both interventions on Hiidenkivi immediate
 The new ledge scene sets five helpers between Lauri and Tuomas. Supporting one side twice without a counterweight loses the hold. The ordinary route intentionally does this, observes the failed hold, restarts in place and alternates supports until everyone is safe. Story assistance relaxes the balance constraint. The following conversation keeps the plea for help and the loss of the 33 oxen. The new save format records the completed encounter and its feedback, while reading version 1 scene bookmarks. The test reloads the ledge consequence and advances directly to the next scene. The remaining chapters and the reload of the final Christmas still pass.
 
 Production bundle `index-BqLsx3df.js`, Debian Chromium 156 at 1440 × 900. Five unit checks and both browser scenarios passed. The new checks also exercise corrupt bookmarks, cold before/after rider rotation and blocked cargo. Escape pauses the timed kurra and story assistance offers manual aim.
+
+## Whole-game pass 3 · Cohesion, character and presentation
+
+Independent side-by-side inspection at 1280 × 720 on `4b866ab` found that September reconciliation and the family Christmas used the same snowy cabin landscape. Anna and the child were entirely absent when the narration described them. Seven figures in a row could identify the roster but could not carry these scenes. Earlier in the campaign, a pack at the window, a foundation stone and the migration cart all used one generic cargo block. Each new chapter had the same confirmation notes.
+
+The revised production build uses scene-specific compositions. The opening searches for smoke and reveals the six children around their fire. The school table carries primers, Impivaara burns behind Valko, cattle surround the brothers on the rock, and the migration and winter fields show the horse. Aapo carries a book, Tuomas has broader shoulders, Lauri a staff and Eero a shorter silhouette. In the late chapters there is a fiddler at the September gathering, Eero beside Anna and her infant, then three generations around the straw-covered Christmas table. Snow, sparks, candlelight and sung phrases animate in their own scenes. Original short musical phrases vary by setting, with a second voice for gatherings and a separate phrase for Anna. Music, effects, master level and mute persist locally.
+
+An independent agent repeated the matched four-scene comparison on the static release under `/super-jukola-bros/`. All three interiors changed visibly over 600 ms with ordinary motion and held still under reduced motion. The road scene stayed still, and all controls fit 1280 × 720. Small figures still depend on the Finnish text for individual identification. The screenshots are sampled visual evidence from bookmarks; the fresh campaign route is separately tested. [Before](evidence/late-chapters-before.png) · [After](evidence/late-chapters-after.png)
+
+Captured the opening motif and action cue from Chromium's Web Audio output. This verifies audio generation; acoustic playback on speakers and subjective listening remain unverified. A model reviewed the images and controls. Human playtesting is outstanding as a limitation on aesthetic judgment.

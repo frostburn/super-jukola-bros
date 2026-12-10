@@ -4,8 +4,9 @@ import { drained, irrigated, turnTile } from './ditches';
 import { strength } from './cooperation';
 import { campaign } from './campaign';
 import { begin, walk, signal, type Walk } from './field';
-import { board, ensemble, landscape } from './print';
+import { board, ensemble, landscape, performance as illustrate } from './print';
 import { bookmark, recover, read, write } from './save';
+import { motif } from './score';
 import { hush, ring } from './sound';
 const root = document.querySelector<HTMLElement>('#app')!;
 const esc = (v: string) =>
@@ -32,7 +33,7 @@ const romans = [
 ];
 let ci = 0,
   si = 0,
-  stage: 'title' | 'play' | 'ending' | 'checkpoint' = 'title',
+  stage: 'title' | 'play' | 'ending' = 'title',
   phase: 'act' | 'close' = 'act',
   round = 0,
   picked: number[] = [],
@@ -47,6 +48,17 @@ let assist = read('assist') === 'on',
   muted = read('mute') === 'on',
   volume = Number(read('volume') ?? 0.45);
 if (!Number.isFinite(volume) || volume < 0 || volume > 1) volume = 0.45;
+function level(key: string, fallback: number) {
+  const n = Number(read(key) ?? fallback);
+  return Number.isFinite(n) && n >= 0 && n <= 1 ? n : fallback;
+}
+let music = level('music', 0.65),
+  effects = level('effects', 0.85),
+  artFrame = 0;
+function musicCue() {
+  if (!muted) motif(scene().place, volume * music, scene().id === 'vuohenkalma');
+}
+
 const ch = () => campaign[ci]!,
   scene = () => ch().scenes[si]!;
 function button(id: string, label: string, cls = '') {
@@ -79,7 +91,7 @@ function startAim() {
   if (root.querySelector('.needle')) aimFrame = requestAnimationFrame(moveAim);
 }
 function tune(done = false) {
-  if (!muted) ring(done ? [293.66, 349.23, 440, 587.33] : [329.63], volume);
+  if (!muted) ring(done ? [293.66, 349.23, 440, 587.33] : [329.63], volume * effects);
 }
 function mark(ended = false) {
   saved = bookmark(ci, si, ended, phase === 'close' ? message : null);
@@ -101,6 +113,8 @@ function enter() {
   if (activity.kind === 'ditches') picked = [...activity.tiles];
   if (activity.kind === 'ledge') picked = [0, 0];
   mark();
+  hush();
+  musicCue();
   render(true);
 }
 function next() {
@@ -112,8 +126,9 @@ function next() {
     si = 0;
     enter();
   } else {
-    stage = ch().id === '14' ? 'ending' : 'checkpoint';
-    if (stage === 'ending') mark(true);
+    stage = 'ending';
+    mark(true);
+    if (!muted) motif('feast', volume * music);
     render(true);
   }
 }
@@ -131,6 +146,8 @@ function drawing() {
       canvas,
       stage === 'title' ? 'farm' : stage === 'ending' ? 'feast' : scene().place,
       stage === 'title' ? 1 : ci * 16 + si + 1,
+      stage === 'title' ? 'cover' : stage === 'ending' ? 'ending' : scene().id,
+      phase === 'close',
     );
   if (root.querySelector('#cast')) ensemble(cv('#cast'), scene().lead);
   if (root.querySelector('#land') && fieldState && scene().action.kind === 'field')
@@ -140,7 +157,31 @@ function drawing() {
       fieldState,
       scene().lead,
       assist,
+      scene().id,
     );
+}
+function animateArt() {
+  cancelAnimationFrame(artFrame);
+  const el = root.querySelector<HTMLCanvasElement>('.performance');
+  if (
+    !el ||
+    !['valko', 'pakkanen', 'kaski', 'joulu', 'kahvit', 'vuohenkalma', 'jouluoljet'].includes(
+      scene().id,
+    )
+  )
+    return;
+  let clock = 0,
+    last = 0;
+  function paint(now: number) {
+    if (!overlay) {
+      clock += last ? Math.min(now - last, 100) / 1000 : 0;
+      illustrate(el!, scene().id, clock);
+    }
+    last = now;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      artFrame = requestAnimationFrame(paint);
+  }
+  paint(0);
 }
 function exercise() {
   const s = scene(),
@@ -355,7 +396,7 @@ function panel() {
     esc(s.title) +
     '</h1><p class="opening">' +
     esc(s.opening) +
-    '</p><div class="picture"><canvas class="panorama" aria-hidden="true"></canvas></div><div class="caption"><span>' +
+    '</p><div class="picture"><canvas class="panorama" aria-hidden="true"></canvas><canvas class="performance" aria-hidden="true"></canvas></div><div class="caption"><span>' +
     esc(s.lead) +
     '</span><canvas id="cast" aria-label="Seitsemän veljestä"></canvas></div></article><section class="task"><div class="eyebrow">' +
     (phase === 'act' ? 'Tehtävä' : 'Seuraus') +
@@ -370,7 +411,6 @@ function panel() {
 }
 function render(focus = false) {
   const title = stage === 'title';
-  const ending = stage === 'ending';
   const header =
     '<header><span class="brand">Jukola<span class="branddot">.</span></span><span class="byline">Aleksis Kiven <i>Seitsemän veljestä</i></span><nav>' +
     (stage === 'play' ? button('book', 'Luvun muistikirja') : '') +
@@ -385,13 +425,11 @@ function render(focus = false) {
     '</div><canvas class="panorama" aria-label="Jukolan talo metsäisten mäkien keskellä"></canvas></section>';
   const last =
     '<section class="cover"><div class="eyebrow">' +
-    (ending ? 'Neljästoista luku · päätös' : 'Luvun päätös') +
+    'Neljästoista luku · päätös' +
     '</div><h1 tabindex="-1">' +
-    (ending ? 'Jälleen yhdessä' : 'Luku on luettu') +
+    'Jälleen yhdessä' +
     '</h1><p>' +
-    (ending
-      ? 'Jouluaamun kirkkomatkan jälkeen veljekset palaavat yhteiseen pöytään. Illan viimeinen hiillos hiipuu Jukolassa.'
-      : 'Pelattavat luvut päättyvät tähän. Matka jatkuu seuraavassa rakennusvaiheessa.') +
+    'Jouluaamun kirkkomatkan jälkeen veljekset palaavat yhteiseen pöytään. Illan viimeinen hiillos hiipuu Jukolassa.' +
     '</p><canvas class="panorama"></canvas>' +
     button('home', 'Takaisin alkusivulle', 'primary') +
     '</section>';
@@ -411,6 +449,7 @@ function render(focus = false) {
       : 'Kivi 1870 · Suomenkielinen sovitus') +
     '</span></footer><dialog></dialog>';
   drawing();
+  animateArt();
   startAim();
   if (focus)
     root
@@ -431,6 +470,7 @@ function updateAction(previous: string) {
       fieldState,
       scene().lead,
       assist,
+      scene().id,
     );
   const active =
     ex.querySelector<HTMLButtonElement>('[data-do="' + previous + '"]') ??
@@ -460,6 +500,10 @@ function dialog() {
       (muted ? 'checked' : '') +
       '> Mykistä</label><label>Äänenvoimakkuus <input id="volume" type="range" min="0" max="1" step=".05" value="' +
       String(volume) +
+      '"></label><label>Musiikki <input id="music" type="range" min="0" max="1" step=".05" value="' +
+      String(music) +
+      '"></label><label>Tehosteet <input id="effects" type="range" min="0" max="1" step=".05" value="' +
+      String(effects) +
       '"></label><p>Kohtauksen alku ja saavutettu seuraus tallentuvat automaattisesti. Metsässä saat yrittää uudelleen.</p>' +
       (stage === 'play' ? button('home', 'Palaa alkusivulle') : '') +
       '<p class="credit">Teksti pohjautuu Aleksis Kiven romaaniin. Sovituksen kuvat, vuorosanat ja sävelet on tehty tätä peliä varten. <a href="https://www.gutenberg.org/ebooks/11940" target="_blank" rel="noreferrer">Alkuperäisteos ↗</a></p>';
@@ -540,7 +584,7 @@ function act(id: string) {
       return;
     }
     if (a.rule === 'track' && !muted && (id === 'use' || fieldState.note) && fieldState.step > 0)
-      ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume);
+      ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume * effects);
     else if (id === 'use') tune();
   }
   if (a.kind === 'ledge') {
@@ -691,6 +735,17 @@ root.addEventListener('change', (e) => {
     write('mute', muted ? 'on' : 'off');
     if (muted) hush();
     else tune();
+  }
+  if (el.id === 'music') {
+    music = Number(el.value);
+    write('music', el.value);
+    hush();
+    musicCue();
+  }
+  if (el.id === 'effects') {
+    effects = Number(el.value);
+    write('effects', el.value);
+    tune();
   }
   if (el.id === 'volume') {
     volume = Number(el.value);

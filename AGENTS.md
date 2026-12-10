@@ -2,7 +2,7 @@
 
 ## Scope and starting point
 
-Super Jukola Bros. is a Finnish-first, single-player desktop-browser adaptation of _Seitsemän veljestä_. This initial repository is a configured placeholder, not a completed game.
+Super Jukola Bros. is a Finnish-first, single-player desktop-browser adaptation of _Seitsemän veljestä_. The implementation and verification records live in docs/PROGRESS.md.
 
 Follow the current user request. `GOAL.md` describes the full adaptation when the user invokes it; it does not require starting the game during a request limited to the starter or an unrelated edit.
 
@@ -19,7 +19,7 @@ Inspect the existing implementation before replacing anything. Treat source text
 ## Working conventions
 
 - Keep application code in TypeScript. Preserve strict checking, a reproducible npm lockfile, and a static production build.
-- The starter is Vite with no game engine selected. Add a renderer or engine only for a concrete slice; document the choice and its cost.
+- The game uses Vite, Canvas 2D and native browser controls. Record changes to these choices and their cost.
 - Use Finnish for player-facing content. English is fine for code and development documentation. Preserve Finnish characters in UTF-8 files.
 - Keep gameplay local to the browser. Do not introduce accounts, secrets, telemetry, paid APIs, or runtime AI calls as baseline requirements.
 - Keep shared code small and driven by actual episodes. Separate source/adaptation data from game state and presentation as those systems appear.
