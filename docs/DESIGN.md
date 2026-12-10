@@ -2,7 +2,7 @@
 
 **Vibe-coded adaptation of Aleksis Kivi's literary classic for a desktop browser.**
 
-Status: **proposed design; placeholder application only**. This document guides future production. It does not describe implemented gameplay or claim that a complete source analysis already exists. The original Finnish novel controls narrative facts; see [SOURCE.md](SOURCE.md) and [ADAPTATION.md](ADAPTATION.md).
+**Original production design.** This document preserves the early proposals and interactions considered for the game. The released campaign is the compact, turn-based interpretation recorded in [DECISIONS.md](DECISIONS.md). For current controls, supported browsers, chapter coverage and verification, start with the [README](../README.md), [ADAPTATION.md](ADAPTATION.md) and [PROGRESS.md](PROGRESS.md).
 
 ## 1. The game we are making
 

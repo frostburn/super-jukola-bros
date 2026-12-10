@@ -1,6 +1,6 @@
 # Quality process and taste harness
 
-This document is a specification for the future evaluation loop. The starter contains ordinary development checks; it does not yet contain a working aesthetic evaluator or evidence that the game is enjoyable.
+The review procedure below was used during production. The experiment records and three whole-game passes follow it.
 
 ## Keep four questions separate
 
@@ -87,4 +87,51 @@ Regression/source-fidelity check:
 Follow-up, if any:
 ```
 
-**Initial experiment history:** none. The placeholder has not been evaluated as gameplay.
+## Chapter I comparison · Finding the six children
+
+**10 December 2026.** An independent agent reviewed both production builds in desktop Chromium 156.0.8078.79 at 1280 × 720, with a fresh browser context and story assistance off each time. Candidate A was commit `14476e0`. Candidate B was its revised production bundle `index-BT92Kx0p.js` (SHA-256 `f63ac2071e1c5798312ffbe9d800f8730554a880ee5a83596af528f32b9c9070`). The search adapts I.5–43, especially the blue smoke, the mother's recognition of Juhani's singing and the sound from Tuomas’s stones in I.6–9.
+
+From “Aloita kertomus”, move down, attempt a blocked left move and examine the wrong square. Pause there. Return up, then right twice, down and right to examine the smoke. Walk right, up and right three times to examine the song. Walk down four times to find the camp. In the council try Lauri before Aapo and the eldest before Venla. Both builds showed the mother's tear at the meal, allowed both mistaken council responses to be reconsidered and reached “Luku on luettu” through the visible chapter exit. Neither run logged browser warnings or errors.
+
+| Observation      | A · Compass search                                                                                                                                              | B · Traces in the landscape                                                                                                                                                                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| First wrong turn | The grid showed the mother and trees. “Savu · kauempana etelässä ja idässä” supplied the axes to follow. Looking on an empty square returned another direction. | A curling mark appeared above the forest tile and “Savu kaartuu kuusten välissä” connected the caption to what the player could see. The route around the trees was still the player's choice.                                                           |
+| Song and stone   | The target name and compass changed. Arrival at the invisible square triggered each discovery in the same manner.                                               | Examining the smoke revealed a note and “Kaukana joku hyräilee”. At the note the mother recognised Juhani; three curved strokes and “Kivi kumahtaa kuusikon takana” then marked Tuomas’s sound. The captions distinguished sight, hearing and vibration. |
+| Cast and council | Seven figures appeared during the search for six children. Aapo proposed renting land out.                                                                      | Six figures accompanied the flashback. The revised council text gave Aapo responsibility for the division of work and keeping the tenants. Lauri and Tuomas intervened to spare Eero. These agree with I.5, 73, 104 and 201–210.                         |
+| Pause            | After Escape, Down moved the mother from (1,2) to (1,3). The on-screen pause button did preserve her position.                                                  | Escape displayed “Tauko”. Down left the mother at (1,2); a second Escape dismissed the dialog and movement resumed.                                                                                                                                      |
+
+**Decision.** Keep B. Recognising a sign and interpreting each new caption suits the mother’s search and gives the three discoveries distinct identities. The symbols still designate individual squares, and the distant musical note is small at this viewport. A first-time human reader could find it harder to spot than the reviewer, who already knew the route. This comparison included visual inspection and ordinary keyboard and button input; audio listening and a human enjoyment assessment remain unverified.
+
+Local review evidence was captured outside version control under `/workspace/scratch/work/`: `ch1-review.txt`, `ch1b-review.txt` and paired `ch1-*` / `ch1b-*` screenshots of the opening, detour, discoveries, consequences and exit. `ch1-pause.png` and `ch1b-pause-esc.png` capture the Escape regression and retest. The build references and route above allow the comparison to be repeated without those files.
+
+## Whole-game pass 1 · Progression and pacing
+
+Baseline `151340e` entered every chapter from a fresh title screen and reached the family Christmas. The route exposed two abrupt cuts. VI advanced directly from a falling splint to everyone already outside. IX moved from a meat watch to a scheme for earning money, with the game and song linking them confined to a notebook entry. Neither cut gave the player the causal action linking these episodes.
+
+The revised route runs through the burning cabin with Lauri and brings Valko to the door before the winter relay. In IX the player strikes the kurra through a gap, recovers it after Eero's song and earns the fixed team's victory before the meat wager and pitch-selling idea come due. The timing task has a manual setting. Required dialogue now supplies several links previously buried in optional text, including Lauri's original lease proposal, the road humiliation and the provost's hope. The left page gives the chapter title and scene position. The independent dossiers record the other factual corrections against the Finnish paragraphs.
+
+On the revised production build `index-f_dYsV5z.js`, all current unit checks, type checking, lint, formatting and two Chromium scenarios passed. The ordinary-input fresh campaign, with a scene reload, cleared the additional rescue and both timed shots, reached the final gathering and reloaded the completed ending. The 10.3 seconds of scripted input measure automation speed, not reading time.
+
+## Whole-game pass 2 · Interaction, retry and saves
+
+The pass-1 ordinary route showed that both interventions on Hiidenkivi immediately succeeded. Neither choice allowed the group to lose its grip or recover. Reloading after winning any encounter also returned the player to the unsolved challenge, even while the screen was already telling its consequence.
+
+The new ledge scene sets five helpers between Lauri and Tuomas. Supporting one side twice without a counterweight loses the hold. The ordinary route intentionally does this, observes the failed hold, restarts in place and alternates supports until everyone is safe. Story assistance relaxes the balance constraint. The following conversation keeps the plea for help and the loss of the 33 oxen. The new save format records the completed encounter and its feedback, while reading version 1 scene bookmarks. The test reloads the ledge consequence and advances directly to the next scene. The remaining chapters and the reload of the final Christmas still pass.
+
+Production bundle `index-BqLsx3df.js`, Debian Chromium 156 at 1440 × 900. Five unit checks and both browser scenarios passed. The new checks also exercise corrupt bookmarks, cold before/after rider rotation and blocked cargo. Escape pauses the timed kurra and story assistance offers manual aim.
+
+## Whole-game pass 3 · Cohesion, character and presentation
+
+Independent side-by-side inspection at 1280 × 720 on `4b866ab` found that September reconciliation and the family Christmas used the same snowy cabin landscape. Anna and the child were entirely absent when the narration described them. Seven figures in a row could identify the roster but could not carry these scenes. Earlier in the campaign, a pack at the window, a foundation stone and the migration cart all used one generic cargo block. Each new chapter had the same confirmation notes.
+
+The revised production build uses scene-specific compositions. The opening searches for smoke and reveals the six children around their fire. The school table carries primers, Impivaara burns behind Valko, cattle surround the brothers on the rock, and the migration and winter fields show the horse. Aapo carries a book, Tuomas has broader shoulders, Lauri a staff and Eero a shorter silhouette. In the late chapters there is a fiddler at the September gathering, Eero beside Anna and her infant, then three generations around the straw-covered Christmas table. Snow, sparks, candlelight and sung phrases animate in their own scenes. Original short musical phrases vary by setting, with a second voice for gatherings and a separate phrase for Anna. Music, effects, master level and mute persist locally.
+
+An independent agent repeated the matched four-scene comparison on the static release under `/super-jukola-bros/`. All three interiors changed visibly over 600 ms with ordinary motion and held still under reduced motion. The road scene stayed still, and all controls fit 1280 × 720. Small figures still depend on the Finnish text for individual identification. The screenshots are sampled visual evidence from bookmarks; the fresh campaign route is separately tested. [Before](evidence/late-chapters-before.png) · [After](evidence/late-chapters-after.png)
+
+Captured the opening motif and action cue from Chromium's Web Audio output. This verifies audio generation; acoustic playback on speakers and subjective listening remain unverified. A model reviewed the images and controls. Human playtesting is outstanding as a limitation on aesthetic judgment.
+
+## Release-candidate playthrough
+
+An independent agent started without a bookmark on the static `/super-jukola-bros/` build, at 1280 × 720 in Chromium 156.0.8078.79. Reduced motion was on and story assistance was off. The reviewer chose routes from the visible boards and text, using arrows, E, Tab, Enter and the buttons. The run covered all 37 encounters, including all six in XIV. At the end it selected the final Christmas exit, reloaded the page, chose **Palaa päätökseen** and saw **Jälleen yhdessä** again.
+
+Along the way the reviewer tried a blocked step and examined an empty square in I, retraced steps until a runner froze in VI, retried and exchanged riders, proposed tar before grain in IX and started a word with the wrong syllable in XI. The reviewer solved the two grips, aimed the kurra manually, turned the ditch branches and reached the gathering without editing saves or skipping scenes. No browser console warnings/errors, page errors or failed requests occurred. The reviewer found some later navigation targets plain and some dialogue answers easy to infer. Those short encounters let the late campaign move between households. Scripted regression separately exercised the moving kurra target with ordinary motion. The 71 diagnostic screenshots stayed outside the repository; the before/after comparison sheets are the retained visual record.

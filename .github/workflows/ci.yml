@@ -32,6 +32,12 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test the production build in Chromium
         run: npm run test:e2e
+      - name: Package verified static game
+        uses: actions/upload-artifact@v7
+        with:
+          name: super-jukola-bros-web
+          path: dist/
+          if-no-files-found: error
       - name: Upload browser diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v7

@@ -1,82 +1,30 @@
-# Adaptation inventory
+# Adaptation and release audit
 
-## Current status
+Six independent model readers read all fourteen chapters of the archived Finnish Gutenberg text, then checked the implemented scripts against their passage inventories. Each dossier preserves the original proposals and a final register identifying which events are played, narrated, retold in the notebook, condensed or omitted. Specific reasons for leaving out nested material are given alongside its paragraph range. [Edition and paragraph convention](SOURCE.md)
 
-**This is a planning ledger, not completed content.** The app is a placeholder. Source reconnaissance established the chapter headings and the anchors listed below; a full reading and episode inventory are still required. `unread` means the complete chapter has not yet been reviewed for production, even when selected passages were inspected.
+| Chapter and source register | Scene IDs                                                                                  | Release treatment                                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [01](chapters/01.md)        | [savu, tupa](../src/chapters/01.ts)                                                        | The mother follows three different signs to six boys. The adult council links literacy, the lease proposal and Venla’s choice.                       |
+| [02](chapters/02.md)        | [venla, aapinen](../src/chapters/02.ts)                                                    | Venla refuses. The roadside rescue and recovery of the primer lead into school and the later retaliation.                                            |
+| [03](chapters/03.md)        | [koulu, ikkuna, kellot](../src/chapters/03.ts)                                             | Assemble syllables, use the food bag at the window, and interpret the alarm after the Rajamäki encounter and Aapo’s tales.                           |
+| [04](chapters/04.md)        | [makela, hirsi](../src/chapters/04.ts)                                                     | Negotiate time and the lease, then move the foundation stone before spring. The sauna fire and the ambush remain retrospective.                      |
+| [05](chapters/05.md)        | [muutto, silma](../src/chapters/05.ts)                                                     | Move the loaded cart across changing ground. The night encounter resolves to the bell-less horse after Aapo’s framed tales.                          |
+| [06](chapters/06.md)        | [joulu, valko, pakkanen](../src/chapters/06.ts)                                            | Christmas contests give way to the falling splint, Lauri’s horse rescue and the barefoot relay to shelter.                                           |
+| [07](chapters/07.md)        | [uusi-pirtti, hiidenkivi](../src/chapters/07.ts)                                           | Share the rebuilding shifts, then escape the cattle across pond and fence to the rock. The notebook keeps Matti’s hunt and Aapo’s tales framed.      |
+| [08](chapters/08.md)        | [otteen-varassa, reuna, vartio](../src/chapters/08.ts)                                     | Hold both brothers safely on the rock, call for help, face the fixed loss of 33 oxen and guard the meat. The other seven deaths carry into the debt. |
+| [09](chapters/09.md)        | [kurra, virtola, kaski](../src/chapters/09.ts)                                             | Strike the kurra while Eero sings, negotiate grain for the cattle, and work in pairs against the runaway fire.                                       |
+| [10](chapters/10.md)        | [sato, simeoni, tammisto](../src/chapters/10.ts)                                           | Settle the rest of the debt, find Simeoni, hear his vision, and help Aapo during the auction fight the brothers start.                               |
+| [11](chapters/11.md)        | [nimismies, opettaja](../src/chapters/11.ts)                                               | Check the sheriff’s news, abandon enlistment and return to syllables under Eero. His growth and his cruelty both have consequences.                  |
+| [12](chapters/12.md)        | [ojat, anteeksi](../src/chapters/12.ts)                                                    | Connect the drainage branches after two frosts. Reading, communion, the harvest and rent forgiveness make the return possible.                       |
+| [13](chapters/13.md)        | [kutsut, kahvit](../src/chapters/13.ts)                                                    | Offer invitations and honor a refusal. Engagement, coffee, handshakes and a dance turn the homecoming into reconciliation.                           |
+| [14](chapters/14.md)        | [jukolat, yli-impivaara, laurila, kekkuri, vuohenkalma, jouluoljet](../src/chapters/14.ts) | Visit both Jukolas, Yli-Impivaara, Laurila, Kekkuri and Vuohenkalma, then share work at Christmas. Simeoni lives in Juhani’s household.              |
 
-Authoritative source: [Kivi's Finnish text, Project Gutenberg 11940](https://www.gutenberg.org/cache/epub/11940/pg11940-images.html). See [SOURCE.md](SOURCE.md) for edition details, provenance, and ingestion requirements. The proposed gameplay column is design speculation, not a claim about a mechanic in the book.
+## Continuity and departures
 
-## Fourteen-chapter starting ledger
+The group goes from an idle farm and compulsory lessons through retreat, loss, debt, work and renewed learning to voluntary participation in village life. The notebooks distinguish turns of phrase, dreams and tales from physical events in the brothers’ world. The published scripts include original dialogue. The edition remains the authority for quotation.
 
-| ID    | Source heading    | Reconnaissance anchor to verify in full                                                                                                                | Proposed playable treatment                                                                                                                    | Full source review | Implementation |
-| ----- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------- |
-| ch-01 | ENSIMMÄINEN LUKU  | Jukola, the seven brothers, childhood context, the household's condition, and competing plans for its future.                                          | Learn household cooperation, introduce all seven as individuals, and establish what is at stake in leaving.                                    | unread             | not-started    |
-| ch-02 | TOINEN LUKU       | The brothers prepare to leave for instruction at the sexton's house. The entire journey and its encounters still need an inventory.                    | A short outward journey with social encounters and a reading-related objective. Choose exact incidents after the source pass.                  | unread             | not-started    |
-| ch-03 | KOLMAS LUKU       | Confinement and reading instruction; Eero's progress contrasts with the others'.                                                                       | A tense learning/escape sequence with an intelligible immediate goal; retain the social causes and consequences.                               | unread             | not-started    |
-| ch-04 | NELJÄS LUKU       | The injured return from the school journey and the Toukolan ambush are recounted; by the end the brothers are preparing cabin materials.               | Recover, confront the consequences of the conflict, and commit to the wilderness plan. Place any brawl at its verified chronological position. | unread             | not-started    |
-| ch-05 | VIIDES LUKU       | Spring migration from Jukola to Impivaara with animals and belongings; Aapo's embedded storytelling occurs on the route.                               | Escort belongings and companions through the forest, choose practical cooperation, and establish the campsite.                                 | unread             | not-started    |
-| ch-06 | KUUDES LUKU       | The first cabin is complete; the chapter ends with shelter after a winter ordeal. Inventory the festivities, fire, and flight as a connected sequence. | Let the cabin feel like home, then stage the catastrophe and a readable winter escape with rescue and regrouping.                              | unread             | not-started    |
-| ch-07 | SEITSEMÄS LUKU    | Spring rebuilding begins; the chapter ends with the brothers trapped and calling for help.                                                             | Rebuild with learned skills, follow the hunting excursion, and introduce the Hiidenkivi predicament.                                           | unread             | not-started    |
-| ch-08 | KAHDEKSAS LUKU    | The fourth day on Hiidenkivi opens the chapter; cattle surround the brothers. The chapter concludes with slaughter and conflict with Viertola.         | An escalating siege followed by an authored resolution and visible debt; retain Lauri's role and the moral/practical aftermath.                | unread             | not-started    |
-| ch-09 | YHDEKSÄS LUKU     | Aftermath and meat stores; the chapter ends with the clearing burned, sown, and fenced.                                                                | Turn the cattle consequence into work: plan the clearing, contain danger, cooperate, and establish repayment.                                  | unread             | not-started    |
-| ch-10 | KYMMENES LUKU     | Harvest and repayment begin the chapter; later passages include Simeoni's visions and the Tammisto brawl after a mistaken church day.                  | Prosperity, relapse, a framed vision, and a consequential clash. Their contrast matters more than adding more combat waves.                    | unread             | not-started    |
-| ch-11 | YHDESTOISTA LUKU  | The brothers fear punishment after Tammisto; the chapter ends with Eero teaching them.                                                                 | Resolve the legal/social misunderstanding through encounters, then change how the group approaches learning.                                   | unread             | not-started    |
-| ch-12 | KAHDESTOISTA LUKU | Sustained cultivation and construction; daily work, learning, and a quieter rhythm need a complete inventory.                                          | Show competence through a compact sequence of meaningful work and literacy tasks. Preserve progress without repetitive farming grind.          | unread             | not-started    |
-| ch-13 | KOLMASTOISTA LUKU | The return to Jukola after nine years away; the chapter closes with a reconciliation celebration.                                                      | Revisit familiar places, initiate difficult reconciliations, and prepare a homecoming whose results are visible.                               | unread             | not-started    |
-| ch-14 | NELJÄSTOISTA LUKU | Division of the farms, the brothers' later lives, and the final communal Christmas.                                                                    | Several linked epilogue vignettes account for all seven lives and end at a shared gathering.                                                   | unread             | not-started    |
+Distances, field obstacles, assigned work shifts, syllable tiles, the ditch puzzle, the two grips on Hiidenkivi and the aiming window for the kurra are inventions for play. Local routes, pairs and responses can vary. Fixed outcomes include Venla’s first refusal, both fires, the loss of the oxen and the communal ending. The audit keeps the reason for each fixed or narrated resolution in its passage row.
 
-## Episode record template
+The seven adult brothers recur as characters with distinct work, disputes and later lives. The childhood search excludes baby Eero from the camp. The epilogue keeps the spouses, foster children, vocations and six households distinct. The Kuokkala twins are sisters married to Lauri and Timo; only Ulla is named. The final hymn follows Anna’s separate summer lullaby.
 
-Split chapters into as many substantial episodes as the source requires. Chapters are coverage units; they are not required to be levels. One episode can bridge chapters, and one scene can serve several source beats when that compression is recorded.
-
-```yaml
-id: ch-06-example
-chapterIds: [ch-06]
-source:
-  snapshotSha256: pending
-  locator: pending
-  reviewed: false
-facts: []
-characters: []
-location: pending
-timeAndSeason: pending
-dramaticFunction: pending
-adaptation:
-  treatment: pending # playable | dialogue | montage | optional | omitted
-  sceneIds: []
-  playerObjective: pending
-  meaningfulPlayerActions: []
-  prerequisiteFacts: []
-  resultingFacts: []
-  departuresFromSource: []
-  treatmentRationale: pending
-quality:
-  status: not-started # not-started | prototype | playable | reviewed | accepted
-  evidence: []
-  knownWeaknesses: []
-```
-
-Do not turn every field into runtime machinery in advance. Markdown records are sufficient until a typed manifest makes production easier. A passing schema only establishes that records are well formed; it cannot establish that the novel was read, that a scene is faithful, or that it is enjoyable.
-
-## Coverage rules
-
-1. Account for all major causal events, the seven brothers' development, important relationships, changes of place and season, and the later-life outcomes. The full reading determines the final episode list.
-2. Give major episodes meaningful player action where feasible. Walking to a marker and dismissing a synopsis is insufficient for a major action sequence. Dialogue can be meaningful play when the player must listen, interpret, decide, and see a consequence.
-3. Explicitly record the treatment of embedded tales, songs, reminiscences, and visions. Use illustrated telling, a small playable interlude, optional dialogue, a new musical setting, or a documented omission according to its narrative purpose. Do not silently drop all of them to improve a completion percentage.
-4. Condense repetitive labor and minor travel responsibly. “Entire novel” means complete narrative coverage and resolution, not one interaction per sentence or a literal transcription of every exchange.
-5. Avoid rewarding a contradiction of a required story event. If the campaign has a fixed consequence, the player should understand which part of the situation they can influence. Record authored transitions and local flexibility in the scene design.
-6. Only mark an episode `accepted` after checking its source references, playable behavior, continuity, accessibility, and actual rendered presentation. Link the evidence and identify the reviewer or review procedure.
-7. Track **source reviewed**, **implemented**, **playable**, and **accepted** separately. A title screen with fourteen chapter labels completes none of the adaptation.
-
-## Final source-to-game audit
-
-Before completion, replace this starting ledger with the reviewed inventory and answer these questions with specific scene references:
-
-- Can someone follow the departure, wilderness years, changing attitudes, return, and epilogue without already knowing the book?
-- Can a reviewer distinguish the brothers by behavior and speech as well as appearance?
-- Are the cattle episode, fire/flight, fights, literacy, labor, and reconciliation linked by consequences?
-- Are the less spectacular later chapters afforded finished interactive treatment?
-- Are major departures and omissions visible, justified, and consistent with the brief?
-- Do a fresh-start playthrough and save/resume playthrough reach the final gathering without debug controls?
-
-Keep the audit honest when something is incomplete. An accepted row needs evidence; a percentage and an enthusiastic self-review do not supply it.
+The chapter draft commits and verification record are in [PROGRESS.md](PROGRESS.md). [QUALITY.md](QUALITY.md) records the first-slice comparison, three whole-game passes and visual evidence.

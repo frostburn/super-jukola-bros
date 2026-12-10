@@ -1,58 +1,24 @@
 # Literary source and provenance
 
-## Authoritative text
+The campaign uses Aleksis Kivi's Finnish _Seitsemän veljestä: kertomus_, Project Gutenberg ebook 11940. The prefatory note names the 1870 issue in four parts and the 1873 bound edition. The digital text carries an 1890 edition marker and credits Riikka Talonpoika, Tapio Riikonen and PG Distributed Proofreaders. [Current catalogue](https://www.gutenberg.org/ebooks/11940)
 
-The adaptation's authority is **Aleksis Kivi's original Finnish _Seitsemän veljestä_**, not an English translation, an adaptation, an AI summary, or this design document.
+## Reproducible production snapshot
 
-| Field                                | Verified value                                                     |
-| ------------------------------------ | ------------------------------------------------------------------ |
-| Author                               | Aleksis Kivi                                                       |
-| Work                                 | _Seitsemän veljestä: kertomus_                                     |
-| Language                             | Finnish                                                            |
-| First publication                    | 1870, according to the digitized text's publication note           |
-| Edition marker in the digitized text | 1890                                                               |
-| Digital edition                      | Project Gutenberg eBook 11940                                      |
-| Digital credits                      | Riikka Talonpoika, Tapio Riikonen, and PG Distributed Proofreaders |
-| Digital release / last update        | 1 April 2004 / 28 October 2024, as listed when inspected           |
-| Repository reconnaissance            | 10 December 2026                                                   |
+On 10 December 2026 the current UTF-8 download returned HTTP 403 from this environment. The production reading uses an archived transcription of the same ebook, whose header gives 7 April 2004. Download the raw bytes at this pinned revision. The source copy stays outside the game distribution. [Pinned text](https://raw.githubusercontent.com/GITenberg/Seitsem-n-veljest-Kertomus_11940/7e905f2a4022891ed61c01b3e29724f7d9b411e4/11940-8.txt)
 
-Sources:
+- Retrieved with Git over HTTPS from https://github.com/GITenberg/Seitsem-n-veljest-Kertomus_11940.git at commit `7e905f2a4022891ed61c01b3e29724f7d9b411e4`.
+- SHA-256 of unmodified `11940-8.txt` is `87d1d4ec929ae05e26a98690fc664697faad1ac9c0d9cd829f08d74d108352de`.
+- Decode ISO-8859-1, normalize CRLF to LF and locate the fourteen lines matching `^[A-ZÄÖ]+ LUKU$`. Paragraph references start at 1 after each heading. Split on blank lines, retaining verse stanzas. Chapter XIV's last narrative paragraph is 96. The electronic closing notice after it is outside the novel.
+- Comparing the current catalogue with the archive establishes ebook identity. Passage references throughout the project use the archived bytes.
 
-- [Catalog and downloadable formats](https://www.gutenberg.org/ebooks/11940)
-- [Finnish HTML text](https://www.gutenberg.org/cache/epub/11940/pg11940-images.html)
-- [Finnish UTF-8 plain text](https://www.gutenberg.org/cache/epub/11940/pg11940.txt)
+## Production reading and asset credits
 
-The catalog has an automatically generated synopsis. Use the actual book for narrative facts. The digital edition contains fourteen numbered chapters. Its spelling and punctuation need not match a modern edition, so a failed literal search does not establish that an event is absent.
+Six independent model readers covered the fourteen complete chapter texts. The chapter dossiers include their passage-level reading, the draft treatment choices, and the final source-to-script reconciliation. The original source contains 2,726 narrative paragraphs using the convention above. [Chapter dossiers](ADAPTATION.md)
 
-## What this starter has and has not established
-
-The catalog, publication note, chapter headings, chapter openings, and selected relevant passages were inspected to inform the initial design. **No complete chapter-by-chapter close reading has been completed for this starter.** The reconnaissance notes in [ADAPTATION.md](ADAPTATION.md) are an index for further reading. They are not a finished narrative inventory or a source audit. All fourteen chapters begin with `unread` as their full-review status and `not-started` as their implementation status.
-
-The ZIP intentionally contains no copy of the novel, modern translation, published illustrations, recording, or third-party game assets. The links above are enough to begin source ingestion after the repository is created.
-
-## First production task: pin a source snapshot
-
-1. Retrieve the complete Finnish text from the verified source above. Check that the response is the book, not an error page or an access-denied message.
-2. Record the original URL, resolved URL, retrieval date, edition details, SHA-256 digest, encoding, and any transformations in a source manifest. Keep an unmodified source copy if redistribution terms permit it; otherwise document a reproducible retrieval process.
-3. Keep the Project Gutenberg header, footer, credits, and terms with any redistributed copy as required by that edition's terms. The catalog describes its status as public domain in the USA; that label alone is not a worldwide rights assessment. Do not silently borrow a modern translation, illustration, or musical setting.
-4. Separate the novel body from electronic-edition metadata in the parser without changing the source copy. Confirm that there are exactly fourteen chapter headings and that the epilogue and embedded tales and songs remain present.
-5. Read every chapter in full. Add source locators for the events, relationships, time shifts, tales, songs, and later-life outcomes that matter to an adaptation. Record review status only after completing that work.
-6. If the source cannot be retrieved, leave the affected inventory unverified. Continue useful engine, tooling, or placeholder work and report the exact missing source dependency. Do not fill the gap with confident invented chapter summaries.
-
-## Locators that survive later editing
-
-Assign stable IDs to chapters, episodes, characters, and scenes. Suggested forms are `ch-01`, `ch-06-cabin-fire`, and `scene-winter-flight`. A source locator should contain the chapter, a paragraph index relative to the pinned snapshot, and a short identifying phrase. A bare web line number is too fragile.
-
-Keep three different statements distinct:
-
-- **Source fact:** what happens, who is present, and what the text establishes.
-- **Interpretation:** what dramatic or thematic function the team reads in it.
-- **Game invention:** the mechanic, compressed transition, dialogue, or visual staging created for this adaptation.
-
-Record changes of chronology, amalgamated characters, omitted material, and modernized wording explicitly. Fictional folk tales and visions told inside the novel should remain framed as such; they do not automatically establish supernatural facts about the main story world.
-
-## Text and asset attribution
-
-The finished game should credit Kivi, name the source edition, and identify this as an independent adaptation. Track every asset's creator, origin, permitted use, and edits. The project title is wordplay; it supplies no permission to reuse another game's logo, characters, music, sounds, interface, or imagery. Make an original identity.
-
-If the team writes a fresh Finnish paraphrase or a new musical setting of a text, identify it as adaptation work. Do not attribute newly invented lines, melodies, or mechanics to Kivi. Keep the game's chosen software license separate from the novel's source status and from asset licenses.
+| Material                                       | Origin and use                                                                                                                                                                                                             |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Story and characters                           | Aleksis Kivi's Finnish novel. The script uses original Finnish condensations, dialogue and scene directions. The reading dossiers cite short Finnish phrases for identification. The electronic book is linked separately. |
+| Landscape, interior, people, animals and props | Original drawn geometry and deterministic textures in `src/print.ts`, authored for this adaptation. The earlier repository supplied the original VII favicon.                                                              |
+| Music and sound                                | Original short Web Audio phrases and synthesized effects in `src/score.ts` and `src/sound.ts`. Anna's scene and the closing gathering use new musical material. No external recordings, hymn arrangements or performers.   |
+| Type and interface                             | System-installed serif and sans-serif fonts; all controls and art ship locally. The repository's MIT licence covers the project code.                                                                                      |
+| Review images                                  | Captures of this game's production builds. Their build references, viewports and scopes are recorded in QUALITY.md.                                                                                                        |
