@@ -20,3 +20,5 @@ The chapter scripts in src/chapters contain original Finnish dialogue and stagin
 - [03 source dossier](chapters/03.md) → [playable script](../src/chapters/03.ts), verified through ordinary browser inputs on `768dee1`. See progression evidence in PROGRESS.md.
 
 - [04 source dossier](chapters/04.md) → [playable script](../src/chapters/04.ts), verified through ordinary browser inputs on `23e07b8`. See progression evidence in PROGRESS.md.
+
+- [05 source dossier](chapters/05.md) → [playable script](../src/chapters/05.ts), verified through ordinary browser inputs on `4717d11`. See progression evidence in PROGRESS.md.
