@@ -1,3 +1,4 @@
+import type { Crew } from './cooperation';
 export type Place = 'forest' | 'farm' | 'road' | 'winter' | 'rock' | 'night' | 'field' | 'feast';
 export type Clue = { label: string; found: string };
 export type Field = {
@@ -26,7 +27,7 @@ export type Scene = {
   opening: string;
   objective: string;
   lead: string;
-  action: Field | Conversation | Verse;
+  action: Field | Conversation | Verse | Crew;
   close: string;
 };
 export type Chapter = {

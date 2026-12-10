@@ -1,4 +1,5 @@
 import './styles.css';
+import { strength } from './cooperation';
 import { campaign } from './campaign';
 import { begin, walk, signal, type Walk } from './field';
 import { board, ensemble, landscape } from './print';
@@ -33,6 +34,7 @@ let ci = 0,
   phase: 'act' | 'close' = 'act',
   round = 0,
   picked: number[] = [],
+  resting: number[] = [],
   message = '',
   fieldState: Walk | undefined;
 let saved = recover(read('save')),
@@ -63,6 +65,7 @@ function enter() {
   phase = 'act';
   round = 0;
   picked = [];
+  resting = [];
   message = '';
   fieldState =
     scene().action.kind === 'field'
@@ -172,6 +175,40 @@ function exercise() {
           button('use', a.rule === 'relay' ? 'Vaihda / tutki (E)' : 'Tutki (E)', 'primary') +
           button('retry', 'Alusta')) +
       '</div>'
+    );
+  }
+  if (a.kind === 'crew') {
+    const shift = a.shifts[round]!;
+    return (
+      '<p class="question">' +
+      esc(shift.task) +
+      '</p><p>' +
+      esc(shift.skill) +
+      ' · Voimaa ' +
+      String(strength(a, round, picked, resting)) +
+      ' / ' +
+      String(shift.need) +
+      '</p><div class="crew">' +
+      a.people
+        .map((p, i) => {
+          const label =
+            esc(p.name) + '<small>' + esc(resting.includes(i) ? 'Lepovuoro' : p.skill) + '</small>';
+          return (
+            '<button data-do="crew' +
+            String(i) +
+            '" ' +
+            (resting.includes(i)
+              ? 'disabled'
+              : 'aria-pressed="' + String(picked.includes(i)) + '"') +
+            '>' +
+            label +
+            '</button>'
+          );
+        })
+        .join('') +
+      '</div>' +
+      button('work', 'Tee yhdessä', 'primary') +
+      button('resetCrew', 'Jaa vuorot uudestaan')
     );
   }
   if (a.kind === 'voices') {
@@ -391,6 +428,36 @@ function act(id: string) {
     if (a.rule === 'track' && !muted && (id === 'use' || fieldState.note) && fieldState.step > 0)
       ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume);
     else if (id === 'use') tune();
+  }
+  if (a.kind === 'crew') {
+    if (id === 'resetCrew') {
+      picked = [];
+      resting = [];
+      round = 0;
+      message = 'Kaikki ovat taas valmiina työhön.';
+    }
+    if (id.startsWith('crew')) {
+      const i = Number(id.slice(4));
+      if (picked.includes(i)) picked = picked.filter((n) => n !== i);
+      else if (picked.length < 2) picked.push(i);
+      else message = 'Valitse ensin toinen valituista pois.';
+    }
+    if (id === 'work') {
+      const shift = a.shifts[round]!;
+      if (strength(a, round, picked, resting) < shift.need)
+        message = 'Voima ei vielä riitä. Valitse työhön sopiva pari.';
+      else {
+        message = picked.map((i) => a.people[i]!.name).join(' ja ') + ': ' + shift.result;
+        resting = picked;
+        picked = [];
+        round++;
+        tune();
+        if (round === a.shifts.length) {
+          finish(message);
+          return;
+        }
+      }
+    }
   }
   if (a.kind === 'voices' && id.startsWith('opt')) {
     const i = Number(id.slice(3)),

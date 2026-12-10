@@ -68,6 +68,19 @@ test('ordinary controls connect every published chapter and restore a scene chec
               .click();
           }
         }
+        if (a.kind === 'crew') {
+          let resting: number[] = [];
+          for (const shift of a.shifts) {
+            const available = a.people
+              .map((p, i) => ({ i, score: p.skill === shift.skill ? 2 : 1 }))
+              .filter((p) => !resting.includes(p.i))
+              .sort((x, y) => y.score - x.score);
+            const team = available.slice(0, 2);
+            for (const p of team) await page.locator('[data-do="crew' + String(p.i) + '"]').click();
+            await page.getByRole('button', { name: 'Tee yhdessä' }).click();
+            resting = team.map((p) => p.i);
+          }
+        }
         if (a.kind === 'letters') {
           for (const t of a.tasks) {
             for (const p of t.answer)

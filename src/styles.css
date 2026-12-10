@@ -310,3 +310,20 @@ a {
     }
   }
 }
+.crew {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.crew button {
+  text-align: left;
+}
+.crew small {
+  display: block;
+  font-weight: 400;
+}
+.crew button[aria-pressed='true'] {
+  color: #fff7e2;
+  background: #395c4c;
+}
