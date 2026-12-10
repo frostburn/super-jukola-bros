@@ -327,3 +327,26 @@ a {
   color: #fff7e2;
   background: #395c4c;
 }
+.ditches {
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  gap: 2px;
+  margin: 12px 0;
+}
+.ditches button {
+  position: relative;
+  font: 34px/1 monospace;
+  padding: 0.5rem 0.3rem;
+  background: #dcceab;
+  border-color: #ab9e80;
+}
+.ditches .wet {
+  background: #a9c5b6;
+  color: #214c4c;
+}
+.ditches small {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  font: 10px sans-serif;
+}

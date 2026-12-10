@@ -1,3 +1,4 @@
+import type { Ditches } from './ditches';
 import type { Crew } from './cooperation';
 export type Place = 'forest' | 'farm' | 'road' | 'winter' | 'rock' | 'night' | 'field' | 'feast';
 export type Clue = { label: string; found: string };
@@ -27,7 +28,7 @@ export type Scene = {
   opening: string;
   objective: string;
   lead: string;
-  action: Field | Conversation | Verse | Crew;
+  action: Field | Conversation | Verse | Crew | Ditches;
   close: string;
 };
 export type Chapter = {

@@ -1,4 +1,5 @@
 import './styles.css';
+import { drained, irrigated, turnTile } from './ditches';
 import { strength } from './cooperation';
 import { campaign } from './campaign';
 import { begin, walk, signal, type Walk } from './field';
@@ -71,6 +72,8 @@ function enter() {
     scene().action.kind === 'field'
       ? begin(scene().action as Parameters<typeof begin>[0])
       : undefined;
+  const activity = scene().action;
+  if (activity.kind === 'ditches') picked = [...activity.tiles];
   mark();
   render(true);
 }
@@ -175,6 +178,33 @@ function exercise() {
           button('use', a.rule === 'relay' ? 'Vaihda / tutki (E)' : 'Tutki (E)', 'primary') +
           button('retry', 'Alusta')) +
       '</div>'
+    );
+  }
+  if (a.kind === 'ditches') {
+    const wet = irrigated(picked),
+      glyph = ['·', '╵', '╶', '└', '╷', '│', '┌', '├', '╴', '┘', '─', '┴', '┐', '┤', '┬', '┼'];
+    return (
+      '<p>Vesi tulee vasemmalta keskiriville. Käännä ojanpalat niin, että molemmat merkityt haarat (◆) yhdistyvät pääojaan ja oikeaan lasku-uomaan.</p><div class="ditches">' +
+      picked
+        .map(
+          (mask, i) =>
+            '<button data-do="ditch' +
+            String(i) +
+            '" aria-label="Käännä ojaa ' +
+            String(i + 1) +
+            '" class="' +
+            (wet.has(i) ? 'wet' : '') +
+            '">' +
+            glyph[mask] +
+            (a.plots.includes(i) ? '<small>◆</small>' : '') +
+            '</button>',
+        )
+        .join('') +
+      '</div>' +
+      button('drain', 'Laske vesi', 'primary') +
+      (assist
+        ? '<p>Yhdistä keskusristeys ensin vasempaan ja oikeaan reunaan, sitten ylä- ja alahaara.</p>'
+        : '')
     );
   }
   if (a.kind === 'crew') {
@@ -428,6 +458,20 @@ function act(id: string) {
     if (a.rule === 'track' && !muted && (id === 'use' || fieldState.note) && fieldState.step > 0)
       ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume);
     else if (id === 'use') tune();
+  }
+  if (a.kind === 'ditches') {
+    if (id.startsWith('ditch')) {
+      const i = Number(id.slice(5));
+      picked[i] = turnTile(picked[i]!);
+      message = 'Yhteydessä olevia ruutuja: ' + String(irrigated(picked).size);
+    }
+    if (id === 'drain') {
+      if (drained(picked, a.plots)) {
+        finish(a.result);
+        return;
+      }
+      message = 'Vesi pysähtyy. Tarkista molemmat haarat sekä lasku-uoma oikealla.';
+    }
   }
   if (a.kind === 'crew') {
     if (id === 'resetCrew') {

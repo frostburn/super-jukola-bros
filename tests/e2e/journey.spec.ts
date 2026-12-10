@@ -81,6 +81,13 @@ test('ordinary controls connect every published chapter and restore a scene chec
             resting = team.map((p) => p.i);
           }
         }
+        if (a.kind === 'ditches') {
+          for (const cell of [1, 3, 5, 7])
+            await page
+              .getByRole('button', { name: 'Käännä ojaa ' + String(cell + 1), exact: true })
+              .click();
+          await page.getByRole('button', { name: 'Laske vesi', exact: true }).click();
+        }
         if (a.kind === 'letters') {
           for (const t of a.tasks) {
             for (const p of t.answer)
