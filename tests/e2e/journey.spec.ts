@@ -37,6 +37,7 @@ test('ordinary controls connect every published chapter and restore a scene chec
     files = readdirSync(dir)
       .filter((n) => n.endsWith('.ts'))
       .sort();
+  expect(files).toHaveLength(14);
   await page.goto('/');
   await page.getByRole('button', { name: 'Aloita kertomus' }).click();
   const keys: Record<string, string> = {
@@ -122,12 +123,9 @@ test('ordinary controls connect every published chapter and restore a scene chec
       }
     });
   }
-  const end = files.length === 14 ? 'Jälleen yhdessä' : 'Luku on luettu';
-  await expect(page.getByRole('heading', { name: end })).toBeVisible();
-  if (files.length === 14) {
-    await page.reload();
-    await page.getByRole('button', { name: 'Palaa päätökseen' }).click();
-    await expect(page.getByRole('heading', { name: end })).toBeVisible();
-  }
+  await expect(page.getByRole('heading', { name: 'Jälleen yhdessä' })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: 'Palaa päätökseen' }).click();
+  await expect(page.getByRole('heading', { name: 'Jälleen yhdessä' })).toBeVisible();
   expect(errors).toEqual([]);
 });

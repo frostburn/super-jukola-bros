@@ -1,42 +1,30 @@
-# Adaptation ledger
+# Adaptation and release audit
 
-Independent Finnish source readers reviewed all fourteen chapters in the archived PG 11940 transcription on 10 December 2026. Each dossier maps paragraph anchors to events, character changes, nested tellings and proposed treatments. These source records remain distinct from the play evidence below. [Snapshot and paragraph convention](SOURCE.md)
+Six independent model readers read all fourteen chapters of the archived Finnish Gutenberg text, then checked the implemented scripts against their passage inventories. Each dossier preserves the original proposals and a final register identifying which events are played, narrated, retold in the notebook, condensed or omitted. Specific reasons for leaving out nested material are given alongside its paragraph range. [Edition and paragraph convention](SOURCE.md)
 
-| Chapters | Full reading and treatment proposals                             |
-| -------- | ---------------------------------------------------------------- |
-| I–III    | [I](chapters/01.md), [II](chapters/02.md), [III](chapters/03.md) |
-| IV–V     | [IV](chapters/04.md), [V](chapters/05.md)                        |
-| VI–VII   | [VI](chapters/06.md), [VII](chapters/07.md)                      |
-| VIII–IX  | [VIII](chapters/08.md), [IX](chapters/09.md)                     |
-| X–XII    | [X](chapters/10.md), [XI](chapters/11.md), [XII](chapters/12.md) |
-| XIII–XIV | [XIII](chapters/13.md), [XIV](chapters/14.md)                    |
+| Chapter and source register | Scene IDs                                                                                  | Release treatment                                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [01](chapters/01.md)        | [savu, tupa](../src/chapters/01.ts)                                                        | The mother follows three different signs to six boys. The adult council links literacy, the lease proposal and Venla’s choice.                       |
+| [02](chapters/02.md)        | [venla, aapinen](../src/chapters/02.ts)                                                    | Venla refuses. The roadside rescue and recovery of the primer lead into school and the later retaliation.                                            |
+| [03](chapters/03.md)        | [koulu, ikkuna, kellot](../src/chapters/03.ts)                                             | Assemble syllables, use the food bag at the window, and interpret the alarm after the Rajamäki encounter and Aapo’s tales.                           |
+| [04](chapters/04.md)        | [makela, hirsi](../src/chapters/04.ts)                                                     | Negotiate time and the lease, then move the foundation stone before spring. The sauna fire and the ambush remain retrospective.                      |
+| [05](chapters/05.md)        | [muutto, silma](../src/chapters/05.ts)                                                     | Move the loaded cart across changing ground. The night encounter resolves to the bell-less horse after Aapo’s framed tales.                          |
+| [06](chapters/06.md)        | [joulu, valko, pakkanen](../src/chapters/06.ts)                                            | Christmas contests give way to the falling splint, Lauri’s horse rescue and the barefoot relay to shelter.                                           |
+| [07](chapters/07.md)        | [uusi-pirtti, hiidenkivi](../src/chapters/07.ts)                                           | Share the rebuilding shifts, then escape the cattle across pond and fence to the rock. The notebook keeps Matti’s hunt and Aapo’s tales framed.      |
+| [08](chapters/08.md)        | [otteen-varassa, reuna, vartio](../src/chapters/08.ts)                                     | Hold both brothers safely on the rock, call for help, face the fixed loss of 33 oxen and guard the meat. The other seven deaths carry into the debt. |
+| [09](chapters/09.md)        | [kurra, virtola, kaski](../src/chapters/09.ts)                                             | Strike the kurra while Eero sings, negotiate grain for the cattle, and work in pairs against the runaway fire.                                       |
+| [10](chapters/10.md)        | [sato, simeoni, tammisto](../src/chapters/10.ts)                                           | Settle the rest of the debt, find Simeoni, hear his vision, and help Aapo during the auction fight the brothers start.                               |
+| [11](chapters/11.md)        | [nimismies, opettaja](../src/chapters/11.ts)                                               | Check the sheriff’s news, abandon enlistment and return to syllables under Eero. His growth and his cruelty both have consequences.                  |
+| [12](chapters/12.md)        | [ojat, anteeksi](../src/chapters/12.ts)                                                    | Connect the drainage branches after two frosts. Reading, communion, the harvest and rent forgiveness make the return possible.                       |
+| [13](chapters/13.md)        | [kutsut, kahvit](../src/chapters/13.ts)                                                    | Offer invitations and honor a refusal. Engagement, coffee, handshakes and a dance turn the homecoming into reconciliation.                           |
+| [14](chapters/14.md)        | [jukolat, yli-impivaara, laurila, kekkuri, vuohenkalma, jouluoljet](../src/chapters/14.ts) | Visit both Jukolas, Yli-Impivaara, Laurila, Kekkuri and Vuohenkalma, then share work at Christmas. Simeoni lives in Juhani’s household.              |
 
-## Production register
+## Continuity and departures
 
-The chapter scripts in src/chapters contain original Finnish dialogue and staging. A chapter's numbered source dossier is the reference for that entire script. Grid distances, turn budgets, cooperative tasks and response options are adaptation inventions. The chapter notebook frames retellings separately from events in the brothers' lives. The childhood search makes the mother playable and leaves the infant Eero at home. See PROGRESS.md for tested builds.
+The group goes from an idle farm and compulsory lessons through retreat, loss, debt, work and renewed learning to voluntary participation in village life. The notebooks distinguish turns of phrase, dreams and tales from physical events in the brothers’ world. The published scripts include original dialogue. The edition remains the authority for quotation.
 
-- [02 source dossier](chapters/02.md) → [playable script](../src/chapters/02.ts), verified through ordinary browser inputs on `7e83139`. See progression evidence in PROGRESS.md.
+Distances, field obstacles, assigned work shifts, syllable tiles, the ditch puzzle, the two grips on Hiidenkivi and the aiming window for the kurra are inventions for play. Local routes, pairs and responses can vary. Fixed outcomes include Venla’s first refusal, both fires, the loss of the oxen and the communal ending. The audit keeps the reason for each fixed or narrated resolution in its passage row.
 
-- [03 source dossier](chapters/03.md) → [playable script](../src/chapters/03.ts), verified through ordinary browser inputs on `768dee1`. See progression evidence in PROGRESS.md.
+The seven adult brothers recur as characters with distinct work, disputes and later lives. The childhood search excludes baby Eero from the camp. The epilogue keeps the spouses, foster children, vocations and six households distinct. The Kuokkala twins are sisters married to Lauri and Timo; only Ulla is named. The final hymn follows Anna’s separate summer lullaby.
 
-- [04 source dossier](chapters/04.md) → [playable script](../src/chapters/04.ts), verified through ordinary browser inputs on `23e07b8`. See progression evidence in PROGRESS.md.
-
-- [05 source dossier](chapters/05.md) → [playable script](../src/chapters/05.ts), verified through ordinary browser inputs on `4717d11`. See progression evidence in PROGRESS.md.
-
-- [06 source dossier](chapters/06.md) → [playable script](../src/chapters/06.ts), verified through ordinary browser inputs on `13c378f`. See progression evidence in PROGRESS.md.
-
-- [07 source dossier](chapters/07.md) → [playable script](../src/chapters/07.ts), verified through ordinary browser inputs on `191a47a`. See progression evidence in PROGRESS.md.
-
-- [08 source dossier](chapters/08.md) → [playable script](../src/chapters/08.ts), verified through ordinary browser inputs on `e4ca840`. See progression evidence in PROGRESS.md.
-
-- [09 source dossier](chapters/09.md) → [playable script](../src/chapters/09.ts), verified through ordinary browser inputs on `e820ea1`. See progression evidence in PROGRESS.md.
-
-- [10 source dossier](chapters/10.md) → [playable script](../src/chapters/10.ts), verified through ordinary browser inputs on `ba75ad8`. See progression evidence in PROGRESS.md.
-
-- [11 source dossier](chapters/11.md) → [playable script](../src/chapters/11.ts), verified through ordinary browser inputs on `aa57f32`. See progression evidence in PROGRESS.md.
-
-- [12 source dossier](chapters/12.md) → [playable script](../src/chapters/12.ts), verified through ordinary browser inputs on `4ddd493`. See progression evidence in PROGRESS.md.
-
-- [13 source dossier](chapters/13.md) → [playable script](../src/chapters/13.ts), verified through ordinary browser inputs on `609a170`. See progression evidence in PROGRESS.md.
-
-- [14 source dossier](chapters/14.md) → [playable script](../src/chapters/14.ts), verified through ordinary browser inputs on `151340e`. See progression evidence in PROGRESS.md.
+The chapter draft commits and verification record are in [PROGRESS.md](PROGRESS.md). [QUALITY.md](QUALITY.md) records the first-slice comparison, three whole-game passes and visual evidence.
