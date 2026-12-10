@@ -5,3 +5,5 @@
 The GitHub feature branch `feature/seitseman-veljesta` starts at `0721027`. Node 24.22.3 installed the lockfile with `npm ci --cache /workspace/scratch/work/npm --no-audit`. The workspace cache replaces the read-only default cache. `npm run check` passed (the starter had no unit tests). `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:e2e` passed both placeholder tests against the Vite production build at 1440 × 900 in Debian Chromium 156.0.8078.79.
 
 Pinned Gutenberg 11940 and established chapter-relative paragraph numbers in SOURCE.md. Independent source readers are compiling the chapter inventories. D005 defines the childhood search as the first slice. Follow every chapter's draft push with ordinary-control verification and evidence. Goal incomplete.
+
+All fourteen source dossiers are now on the branch. Six independent readers covered I–III, IV–V, VI–VII, VIII–IX, X–XII and XIII–XIV respectively, reading 2,726 narrative paragraphs in total (XIV §97 is electronic metadata). Chapter I draft was pushed at `14476e0` before testing. First check identified one ESLint assignment in the settings dialog for correction.

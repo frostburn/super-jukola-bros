@@ -161,7 +161,7 @@ function exercise() {
           : a.rule === 'danger'
             ? 'Huutomerkki näyttää vaaran seuraavalla vuorolla.'
             : a.rule === 'track'
-              ? esc(signal(a, state))
+              ? esc(signal(a, state, assist))
               : 'Numero merkitsee seuraavaa kohdetta.') +
       '</div><div class="keys">' +
       (state.lost
@@ -295,7 +295,7 @@ function updateAction(previous: string) {
 }
 function dialog() {
   const d = root.querySelector('dialog')!;
-  let body = '';
+  let body: string;
   if (overlay === 'book')
     body =
       '<h2>Luvun muistikirja</h2>' +
@@ -388,7 +388,9 @@ function act(id: string) {
       finish(message);
       return;
     }
-    if (id === 'use') tune();
+    if (a.rule === 'track' && !muted && (id === 'use' || fieldState.note) && fieldState.step > 0)
+      ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume);
+    else if (id === 'use') tune();
   }
   if (a.kind === 'voices' && id.startsWith('opt')) {
     const i = Number(id.slice(3)),
@@ -457,6 +459,7 @@ root.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => {
   if (overlay) return;
   if (e.key === 'Escape') {
+    e.preventDefault();
     openDialog('settings');
     return;
   }

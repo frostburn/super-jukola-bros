@@ -50,7 +50,7 @@ export function walk(f: Field, s: Walk, key: string, assist: boolean): Walk {
           f.rule === 'haul'
             ? 'Työnnä kuorma merkitylle paikalle.'
             : f.rule === 'track'
-              ? signal(f, s)
+              ? signal(f, s, assist)
               : 'Mene ensin merkin kohdalle.',
       };
     const step = s.step + 1;
@@ -92,11 +92,31 @@ export function walk(f: Field, s: Walk, key: string, assist: boolean): Walk {
     };
   return { ...s, at, box, turn, cold, note: '' };
 }
-export function signal(f: Field, s: Walk) {
+export function signal(f: Field, s: Walk, assist = false) {
   const dest = target(f, s),
     d = distance(dest, s.at),
     label = f.clues[s.step]?.label ?? '';
   if (d === 0) return label + ' on tässä. Tutki paikkaa.';
+  if (!assist) {
+    const bands = [
+      [
+        'Latvojen ylle kohoaa sininen juova.',
+        'Savu kaartuu kuusten välissä.',
+        'Tuhka tuoksuu jo polulla.',
+      ],
+      [
+        'Kaukana joku hyräilee.',
+        'Sävel erottuu metsän huminasta.',
+        'Äiti tuntee jo poikansa äänen.',
+      ],
+      [
+        'Metsä vastaa vaimealla kumulla.',
+        'Kivi kumahtaa kuusikon takana.',
+        'Tuomaan pauke tuntuu jaloissa.',
+      ],
+    ];
+    return (bands[s.step] ?? bands[0]!)[d < 3 ? 2 : d < 5 ? 1 : 0]!;
+  }
   const x = (dest % width) - (s.at % width),
     y = Math.floor(dest / width) - Math.floor(s.at / width);
   return (

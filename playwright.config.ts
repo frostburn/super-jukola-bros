@@ -26,7 +26,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npm run preview',
+    command: 'npm run build && npm run preview -- --bypass-lock',
     url: 'http://127.0.0.1:4173',
     // Test the build from this checkout; do not silently reuse a stale preview.
     reuseExistingServer: false,

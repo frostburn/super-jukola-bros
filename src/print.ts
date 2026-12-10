@@ -245,6 +245,29 @@ export function board(canvas: HTMLCanvasElement, f: Field, s: Walk, lead: string
       c.strokeStyle = '#f0c992';
       c.strokeRect(x + 24, y + 15, 25, 18);
     }
+    if (f.rule === 'track' && !s.done && i === target(f, s)) {
+      c.strokeStyle = ['#687d78', '#785037', '#75644f'][s.step % 3]!;
+      c.lineWidth = 2;
+      if (s.step === 0) {
+        for (let j = 0; j < 3; j++) {
+          c.beginPath();
+          c.moveTo(x + 38 + j * 3, y + 30 - j * 4);
+          c.bezierCurveTo(x + 25, y + 18, x + 55, y + 20, x + 45 + j * 4, y + 4);
+          c.stroke();
+        }
+      } else if (s.step === 1) {
+        c.font = 'bold 22px Georgia';
+        c.fillStyle = '#695142';
+        c.fillText('♪', x + 38, y + 24);
+      } else {
+        for (let j = 0; j < 3; j++) {
+          c.beginPath();
+          c.arc(x + 37, y + 28, 4 + j * 4, 3.8, 5.7);
+          c.stroke();
+        }
+      }
+      c.lineWidth = 1;
+    }
     if (i === s.at) figure(c, x + 35, y + 40, lead);
   }
 }
@@ -253,7 +276,7 @@ export function ensemble(canvas: HTMLCanvasElement, lead: string) {
   if (!c) return;
   canvas.width = 340;
   canvas.height = 50;
-  brothers.forEach((b, i) => {
+  (lead === 'Äiti' ? brothers.slice(0, 6) : brothers).forEach((b, i) => {
     c.globalAlpha = b === lead ? 1 : 0.75;
     figure(c, 25 + i * 48, 45, b);
   });

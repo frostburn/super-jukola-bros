@@ -45,7 +45,7 @@ export const chapter: Chapter = {
           'Pelto jää kesannolle. Kuka tahtoo järjestää työn kotona?',
           [
             ['Lauri', 'Lauri katsoo metsään. Kymmenen vuoden päästä voisi palata.'],
-            ['Aapo', 'Aapo laskisi työt ja antaisi osan maasta vuokralle.'],
+            ['Aapo', 'Aapo jakaisi viljelysmaat ja työt. Vanhat torpparit saisivat jäädä.'],
           ],
           1,
         ),
@@ -61,7 +61,7 @@ export const chapter: Chapter = {
           1,
         ),
       ],
-      'Simeonin ja Eeron riita täytyy vielä erottaa. Ensimmäiseksi veljekset päättävät hankkia aapiset Hämeenlinnasta. Metsä saa odottaa.',
+      'Lauri ja Tuomas estävät Eeron selkäsaunan. Ensimmäiseksi veljekset päättävät hankkia aapiset Hämeenlinnasta. Metsä saa odottaa.',
     ),
   ],
 };
