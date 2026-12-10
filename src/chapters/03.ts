@@ -14,7 +14,7 @@ export const chapter: Chapter = {
     ],
     [
       'Kiven neljä tähteä',
-      'Aapo kertoo herrasta, joka surmasi kasvattityttärensä ja tämän rakastetun sekä itsensä. Salama piirsi hahmot kiveen. Kirkonkellot saavat kiven valittamaan. Ukkonen lähestyy oikeaa leiriä.',
+      'Aapo kertoo herrasta, joka surmasi tytärpuolensa ja tämän rakastetun sekä itsensä. Salama piirsi hahmot kiveen. Kirkonkellot saavat kiven valittamaan. Kerran sen soitto iloitsisi surmaajan anteeksiannosta ja samalla ilmoittaisi viimeisen tuomion tulon. Siksi oikeat kellot säikäyttävät nukkujat.',
     ],
   ],
   scenes: [
@@ -37,7 +37,8 @@ export const chapter: Chapter = {
           },
         ],
       },
-      close: 'Vihdoin saadaan lupa hakea eväät. Eero työntää salvan oven eteen sisäpuolelta.',
+      close:
+        'Piika tuo eväspussit. Ovi teljetään taas ulkoa; Eero panee sen vielä sisäpuolelta hakaan.',
     },
     {
       id: 'ikkuna',

@@ -81,6 +81,16 @@ test('ordinary controls connect every published chapter and restore a scene chec
             resting = team.map((p) => p.i);
           }
         }
+        if (a.kind === 'kurra') {
+          for (let hit = 0; hit < 2; hit++) {
+            await page.waitForFunction(() => {
+              const n = document.querySelector('.needle')!.getBoundingClientRect(),
+                g = document.querySelector('.gap')!.getBoundingClientRect();
+              return n.x > g.x + g.width * 0.25 && n.x < g.x + g.width * 0.75;
+            });
+            await page.getByRole('button', { name: 'Lyö kurraa' }).press('Enter');
+          }
+        }
         if (a.kind === 'ditches') {
           for (const cell of [1, 3, 5, 7])
             await page

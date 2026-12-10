@@ -2,7 +2,7 @@ import type { Chapter } from '../story';
 export const chapter: Chapter = {
   id: '14',
   title: 'Jouluaamun valo',
-  year: 'Myöhemmät vuodet · seitsemän kotipiiriä',
+  year: 'Myöhemmät vuodet · seitsemän veljeä, kuusi kotipiiriä',
   tales: [
     [
       'Jukolan jako',
@@ -27,6 +27,10 @@ export const chapter: Chapter = {
     [
       'Annan laulu',
       'Kesäsunnuntaina Anna kyselee lapselta, kuinka tämä löysi kotitien. Huoli kääntyy lauluksi Tuonelan lehdosta: sinne piirtyy kehto ja rauhallinen karja. Jouluna samasta äänestä kuuluu aivan toinen laulu.',
+    ],
+    [
+      'Aapon lääkärikirja',
+      'Aapo tutkii vanhaa lääkärikirjaa. Tervakoskelta asti saapuu räsykauppiaan vaimo, jota toistuva painajainen vaivaa. Neuvoa haetaan Aapo-Jukolasta myös lain ulkopuolella.',
     ],
   ],
   scenes: [
@@ -102,7 +106,7 @@ export const chapter: Chapter = {
       place: 'forest',
       lead: 'Lauri',
       opening:
-        'Laurilan isäntä on nainut toisen Kuokkalan kaksosista. Metsästä hän kantaa puutöihin sopivia muotoja, kerran myös leveäniskaista Hälliä talutellen. Nyt miehen jälki vaihtuu kesken polun ketunjäljeksi.',
+        'Laurilan isäntä on nainut toisen Kuokkalan kaksosista. Metsästä hän kantaa puutöihin sopivia muotoja. Kerran hän ajaa samalla leveäniskaista Hälliä edellään kotiin. Nyt miehen jälki vaihtuu kesken polun ketunjäljeksi.',
       objective: 'Seuraa jäljen vaihtumista ja etsi loukatulle jalalle tuki.',
       action: {
         kind: 'field',
@@ -135,7 +139,8 @@ export const chapter: Chapter = {
         clues: [
           {
             label: 'Talli',
-            found: 'Hevoset on ruokittu. Taava pelkää saunaa, jossa Iisakki äskettäin kuoli.',
+            found:
+              'Hevoset on ruokittu. Ulla pelkää saunaa, jossa Iisakki äskettäin kuoli. Siksi hän herätti Taavan seurakseen.',
           },
           {
             label: 'Heinävintti',

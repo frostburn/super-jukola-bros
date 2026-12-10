@@ -350,3 +350,29 @@ a {
   top: 3px;
   font: 10px sans-serif;
 }
+.kurra {
+  height: 60px;
+  background: repeating-linear-gradient(105deg, #bab586 0 17px, #c6bf91 18px 34px);
+  border: 1px solid #879473;
+  position: relative;
+  margin: 1.5rem 0.3rem;
+}
+.gap {
+  position: absolute;
+  width: 26%;
+  height: 100%;
+  border: 2px dashed #3e5944;
+  color: #244836;
+  background: #e6e5c4;
+  text-align: center;
+  padding-top: 14px;
+}
+.needle {
+  position: absolute;
+  height: 20px;
+  width: 7px;
+  top: -9px;
+  transform: translateX(-50%);
+  background: #8c442b;
+  box-shadow: 0 40px #8c442b;
+}

@@ -33,3 +33,5 @@ All fourteen source dossiers are now on the branch. Six independent readers cove
 - Chapter 13, draft `609a170` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
 
 - Chapter 14, draft `151340e` pushed before verification. Both production Chromium scenarios passed, including a fresh-start route through every scene up to this chapter, a chapter I reload and the current ending.
+
+Whole-game pass 1 repaired causal gaps around the cabin rescue and the kurra match. The complete revised campaign reached the ending, then reloaded it in production Chromium. The passage registers are being reconciled with script changes. See QUALITY.md. Next: whole-game clarity/challenge and presentation passes, release/subdirectory checks and source audit closeout.

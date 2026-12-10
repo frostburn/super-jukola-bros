@@ -10,7 +10,7 @@ export const chapter: Chapter = {
     ],
     [
       'Tie täynnä arvoituksia',
-      'Juhani laulaa ilostaan. Lukkari, Eero ja Timo kilpailevat kompakysymyksillä. Viiden leivän ja kalan luvut menevät tahallaan ristiin; Sepeteuksen poikien isän nimi on jo kysymyksessä. Viksarin ja Korkin jutut nostavat sanailun kierroksia.',
+      'Juhani laulaa ilostaan. Juhani haastaa lukkarin kompakysymyksillä; Eero ja Timo sekaantuvat sanailuun. Viiden leivän ja kalan luvut menevät tahallaan ristiin; Sepeteuksen poikien isän nimi on jo kysymyksessä. Viksarin ja Korkin jutut nostavat sanailun kierroksia.',
     ],
     [
       'Kahvin ennustus',

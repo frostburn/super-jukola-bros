@@ -39,7 +39,7 @@ export const chapter: Chapter = {
           },
           {
             prompt:
-              'Timo pääsee voitolle kun Juhanin housut valahtavat. Uusintaottelun jälkeen Juhani tarjoaa olutta. Keneltä tanssin sävel?',
+              'Tuomas voitti sekä painin että väkikapulan. Timo voittaa Juhanin housujen valahtaessa, mutta häviää uusinnan. Keneltä tanssin sävel?',
             options: [
               ['Eerolta', 'Jussi tanssii Eeron laulun tahdissa. Jouluoljet kahisevat.'],
               ['Laurilta', 'Lauri pitää jo painista tarpeekseen. Eero avaa suunsa.'],
@@ -52,12 +52,40 @@ export const chapter: Chapter = {
         'Parvella Juhani käskee kaataa olutta kiukaalle. Eero tottelee Tuomaan kiellosta huolimatta. Kahakassa palava päre putoaa olkiin.',
     },
     {
+      id: 'valko',
+      title: 'Pilttuun salpa',
+      place: 'night',
+      lead: 'Lauri',
+      opening:
+        'Päre putosi lattian olkiin. Liekit nuolevat jo parvea. Ovelta käy veto. Lauri kuulee Valkon kuopivan pilttuuta. Muut ovat jo tulossa ulos.',
+      objective:
+        'Hae Valko pilttuusta ja kulje sen kanssa ulos. Vältä seuraavaksi leimahtavaa ruutua.',
+      action: {
+        kind: 'field',
+        rows: ['..1..#...', '..~...#..', '@..#~..2.', '..#..~...', '.........'],
+        clues: [
+          {
+            label: 'Pilttuu',
+            found: 'Salpa aukeaa. Valko seuraa Lauria palavasta oljesta poispäin.',
+          },
+          {
+            label: 'Ovi',
+            found: 'Viimeisetkin elävät pääsevät pihalle. Pirttiä ei voi pelastaa.',
+          },
+        ],
+        rule: 'danger',
+        hazard: 'Liekki',
+      },
+      close:
+        'Kissa ja kukko jäävät hiilloksen suojiin. Koirat ovat omilla teillään. Aapon neuvo on lähteä heti Jukolaan.',
+    },
+    {
       id: 'pakkanen',
       title: 'Seitsemän paitasillaan',
       place: 'winter',
       lead: 'Lauri',
       opening:
-        'Viimeisenä Lauri taluttaa Valkon ulos palavasta pirtistä. Varastossa ovat kontit, mutta pakkasta ei voi jäädä odottamaan. Eero ja Simeoni pääsevät ensin ratsaille.',
+        'Kontit ovat varastossa, mutta pakkasta ei voi jäädä odottamaan. Seitsemän veljestä seisoo hangella paidassa ja paljain jaloin. Eero ja Simeoni pääsevät ensin ratsaille.',
       objective:
         'Vie joukko Jukolaan. Vaihda ratsastajia E:llä ennen kuudetta askelta. Tutki etapit.',
       action: {
@@ -75,7 +103,7 @@ export const chapter: Chapter = {
           {
             label: 'Jukola',
             found:
-              'Pohjanpellon takaa näkyy talo. Nahkapeitturin perhe avaa oven säikähdyksen jälkeen.',
+              'Veljet ryntäävät teljetyn oven läpi. Vuokralaiset luulevat tulijoita ensin rosvoiksi, sitten tarjoavat lämpöä.',
           },
         ],
         rule: 'relay',

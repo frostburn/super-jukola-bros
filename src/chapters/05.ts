@@ -10,7 +10,7 @@ export const chapter: Chapter = {
     ],
     [
       'Kalpea impi',
-      'Aapon tarinassa peikko viettelee neidon ruhtinaan hahmossa. Neito rukoilee kaukaista kirkkoa kohti. Sadan vuoden päätyttyä sulhanen palaa kirkastuneena, surmaa peikon ja vie neidon mukanaan.',
+      'Aapon tarinassa peikko viettelee neidon ruhtinaan hahmossa. Neito rukoilee kaukaista kirkkoa kohti. Neitoa etsinyt sulhanen kuolee. Sadan vuoden päätyttyä sulhanen palaa kirkastuneena, surmaa peikon ja vie neidon mukanaan.',
     ],
     [
       'Nakkaanko minä?',
@@ -58,7 +58,10 @@ export const chapter: Chapter = {
           {
             prompt: 'Simeoni sanelee manauksen. Miten Juhani vastaa?',
             options: [
-              ['Toista perässä', 'Kaksi ääntä täyttää pimeän. Olento ei piittaa kummastakaan.'],
+              [
+                'Toista perässä',
+                'Simeoni kuiskaa käskyn väistyä. Juhani kajauttaa sen perässä niin että seinät helisevät. Tulija ei piittaa kummastakaan.',
+              ],
               [
                 'Kuuntele ulos',
                 'Metsä ei vastaa. Kulkunen ei soi. Juhani yhtyy Simeonin sanoihin.',
@@ -67,9 +70,13 @@ export const chapter: Chapter = {
             accept: [0, 1],
           },
           {
-            prompt: 'Kekäleet lentävät. Aamun valossa näkyy mutainen kylki. Kuka palaa majalle?',
+            prompt:
+              'Kekäleet lentävät, olento karkaa ahon laitaan. Sinne astellaan varovasti. Kenen mutainen kylki siinä näkyy?',
             options: [
-              ['Valko ilman kulkusta', 'Oma hevonen! Veljet palaavat nolostuneina tulipaikalle.'],
+              [
+                'Valko ilman kulkusta',
+                'Oma hevonen! Veljet palaavat nolostuneina nukkumaan. Aamu valkenee.',
+              ],
               [
                 'Aapon tarinan peikko',
                 'Tarinan olennolla on toinen koti. Tämän kyljessä on valjaiden jäljet.',

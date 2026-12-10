@@ -38,7 +38,7 @@ export const chapter: Chapter = {
       'Kuka pitää taloa?',
       'farm',
       'Aapo',
-      'Vuodet kuluvat. Isä kuoli karhujahdissa, äitikin on poissa. Seitsemällä veljellä on talo, vero ja rovastin lukukäsky.',
+      'Vuodet kuluvat. Isä kuoli karhujahdissa, äitikin on poissa. Seitsemällä veljellä on talo, vero ja rovastin lukukäsky. Lauri vuokraisi Jukolan kymmeneksi vuodeksi ja lähtisi Impivaaraan. Aapo haluaisi vielä pysyä kotona.',
       'Anna tuvassa puheenvuoro sille, jonka suunnitelma vastaa huoleen.',
       [
         reply(

@@ -18,7 +18,7 @@ export const chapter: Chapter = {
     ],
     [
       'Aapon kiitos',
-      'Aapo puhuu avioliitosta ja muistelee isoisän tarinaa. Juhani kiittää Aapoa kaikesta ohjauksesta. Kehuttu tahtoo mieluummin viedä merrat järveen. Simeoni ja Timo jäävät lypsylle.',
+      'Aapo puhuu avioliitosta ja muistelee isoisän tarinaa kahdesta talosta. Toisessa lapset saivat leivälle kaksin verroin voita; ukko päätteli tästä, miksi toinen talo köyhtyi. Juhani kiittää Aapoa kaikesta ohjauksesta. Kehuttu tahtoo mieluummin viedä merrat järveen. Simeoni ja Timo jäävät lypsylle.',
     ],
   ],
   scenes: [

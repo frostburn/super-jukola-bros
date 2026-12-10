@@ -81,7 +81,7 @@ export const chapter: Chapter = {
         ],
       },
       close:
-        'Taula-Matin tarinat vievät väen suolle. Lauri tuo viinaa ja sanan Viertolan karhusta: härkä on kaatunut.',
+        'Taula-Matin tarinoiden innostamina veljet aikovat sorsajahtiin Kourusuolle. Sinne asti ei ehditä: Lauri tuo viinaa ja sanan karhun tappamasta Viertolan härästä.',
     },
     {
       id: 'hiidenkivi',

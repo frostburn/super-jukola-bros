@@ -54,6 +54,29 @@ function button(id: string, label: string, cls = '') {
   );
 }
 const cv = (sel: string) => root.querySelector<HTMLCanvasElement>(sel)!;
+let aim = 0,
+  aimFrame = 0,
+  lastAimTime = 0;
+function manualAim() {
+  return assist || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function moveAim(now: number) {
+  const needle = root.querySelector<HTMLElement>('.needle');
+  if (!needle) {
+    lastAimTime = 0;
+    return;
+  }
+  if (!overlay && !manualAim() && lastAimTime)
+    aim = (aim + Math.min(now - lastAimTime, 40) * 0.00046) % 2;
+  needle.style.left = String((1 - Math.abs(aim - 1)) * 100) + '%';
+  lastAimTime = now;
+  aimFrame = requestAnimationFrame(moveAim);
+}
+function startAim() {
+  cancelAnimationFrame(aimFrame);
+  lastAimTime = 0;
+  if (root.querySelector('.needle')) aimFrame = requestAnimationFrame(moveAim);
+}
 function tune(done = false) {
   if (!muted) ring(done ? [293.66, 349.23, 440, 587.33] : [329.63], volume);
 }
@@ -65,6 +88,7 @@ function enter() {
   stage = 'play';
   phase = 'act';
   round = 0;
+  aim = 0;
   picked = [];
   resting = [];
   message = '';
@@ -180,6 +204,25 @@ function exercise() {
       '</div>'
     );
   }
+  if (a.kind === 'kurra') {
+    const left = round === 0 ? 22 : 58;
+    return (
+      '<p class="question">' +
+      (round === 0
+        ? 'Juhani ja Simeoni peittävät oikean laidan.'
+        : 'Kiekko löytyi. Timo on vaihtanut vasempaan laitaan.') +
+      '</p><div class="kurra" aria-label="Lyöntisuunta"><span class="gap" style="left:' +
+      String(left) +
+      '%">aukko</span><span class="needle"></span></div><p>' +
+      (manualAim()
+        ? 'Siirrä kohdistinta askel kerrallaan ja lyö aukon kohdalla.'
+        : 'Odota, että kohdistin kulkee aukon kohdalle. Lyö silloin. Tarina-apu vaihtaa käsin tähtäykseen.') +
+      '</p><div class="keys">' +
+      (manualAim() ? button('aim', 'Siirrä tähtäystä') : '') +
+      button('strike', 'Lyö kurraa', 'primary') +
+      '</div>'
+    );
+  }
   if (a.kind === 'ditches') {
     const wet = irrigated(picked),
       glyph = ['·', '╵', '╶', '└', '╷', '│', '┌', '├', '╴', '┘', '─', '┴', '┐', '┤', '┬', '┼'];
@@ -276,6 +319,12 @@ function panel() {
   const s = scene();
   return (
     '<div class="book"><article class="scene"><div class="eyebrow">' +
+    esc(ch().title) +
+    ' · ' +
+    String(si + 1) +
+    ' / ' +
+    String(ch().scenes.length) +
+    '<br>' +
     esc(ch().year) +
     ' · ' +
     romans[ci] +
@@ -339,12 +388,14 @@ function render(focus = false) {
       : 'Kivi 1870 · Suomenkielinen sovitus') +
     '</span></footer><dialog></dialog>';
   drawing();
+  startAim();
   if (focus) root.querySelector<HTMLElement>('h1')?.focus();
   if (overlay) dialog();
 }
 function updateAction(previous: string) {
   const ex = document.querySelector<HTMLElement>('#exercise')!;
   ex.innerHTML = exercise();
+  startAim();
   const feedback = document.querySelector<HTMLElement>('#feedback')!;
   feedback.textContent = message;
   if (fieldState && root.querySelector('#land'))
@@ -402,6 +453,8 @@ function openDialog(kind: string) {
 function back() {
   overlay = '';
   root.querySelector('dialog')?.close();
+  if (stage === 'play' && phase === 'act' && scene().action.kind === 'kurra')
+    updateAction('strike');
   if (stage === 'play' && fieldState) drawing();
   root.querySelector<HTMLElement>('[data-do="' + restoreFocus + '"]')?.focus();
 }
@@ -458,6 +511,25 @@ function act(id: string) {
     if (a.rule === 'track' && !muted && (id === 'use' || fieldState.note) && fieldState.step > 0)
       ring(fieldState.step === 1 ? [293.66, 349.23, 329.63] : [146.83, 146.83], volume);
     else if (id === 'use') tune();
+  }
+  if (a.kind === 'kurra') {
+    if (id === 'aim') aim = ((Math.round(aim * 10) + 1) % 11) / 10;
+    if (id === 'strike') {
+      const point = (1 - Math.abs(aim - 1)) * 100,
+        left = round === 0 ? 22 : 58;
+      if (point < left || point > left + 26)
+        message = 'Sauva katkaisee lennon. Kiekko palaa sinulle; odota aukkoa.';
+      else {
+        round++;
+        message =
+          'Ensimmäinen lyönti läpi! Kiekko katoaa hetkeksi heinään. Eero löytää sen ja jatkaa Mikon laulua.';
+        tune();
+        if (round === 2) {
+          finish('Kurra karkaa puolustajien taakse ahon toiseen reunaan.');
+          return;
+        }
+      }
+    }
   }
   if (a.kind === 'ditches') {
     if (id.startsWith('ditch')) {

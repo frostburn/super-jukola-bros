@@ -14,7 +14,11 @@ export const chapter: Chapter = {
     ],
     [
       'Laurin kiekko',
-      'Laurin unessa aapinen joutuu kiekon asemaan. Ensin kirja oli kädessä tiellä, nyt se lentää lyönnistä. Oppi ei vielä ole oma.',
+      'Raittiina pysynyt Lauri kertoo nyt myös oman aiemman unensa. Hän oli myyrä puussa, ja rovasti ja veljet löivät aapista kiekkona. Myrsky hajotti koko pelin.',
+    ],
+    [
+      'Sika lätäkössä',
+      'Aapon kertomuksessa sika kadehtii kirkkoon kulkevia ihmisiä. Se kiskoo humalaisen kauluksesta ylös vedestä ja säikähtää itsekin pelastamansa miehen surkeaa tilaa. Veljet kuulevat jutussa oman varoituksensa.',
     ],
   ],
   scenes: [
@@ -69,7 +73,7 @@ export const chapter: Chapter = {
         ],
       },
       close:
-        'Simeoni kertoo kuusta ja saapasnahkatornista. Pelko vie veljet kirkolle. He luulevat maanantaita sunnuntaiksi.',
+        'Simeoni kertoo kuusta ja saapasnahkatornista. Juhani ja Timo rikkovat viinapannun. Kirkkoon lähdetään epävarmana viikonpäivästä.',
     },
     {
       id: 'tammisto',
@@ -77,7 +81,7 @@ export const chapter: Chapter = {
       place: 'road',
       lead: 'Simeoni',
       opening:
-        'Kirkko on tyhjä. Tammistossa on huutokauppa. Toukolaiset käyvät veljesten kimppuun. Simeoni kantaa kirjoja, Aapo jää yksin ryteikköön.',
+        'Kirkkomatkalla veljet pysähtyvät Tammiston huutokauppaan. Onkin maanantai. Toukolaiset pilkkaavat heidän kahdeksatta viikonpäiväänsä, ja veljet hyökkäävät ensin. Pihalla kolme miestä ympäröi Aapon.',
       objective: 'Laske kirjat kivelle ja etsi Aapo ennen kuin väki sulkee tien.',
       action: {
         kind: 'field',

@@ -16,6 +16,10 @@ export const chapter: Chapter = {
       'Viimeinen ensimmäisenä',
       'Nuorin johtaa nyt kuoroa. Eero ei malta olla pilkkaamatta Juhania. Isommat rankaisevat opettajaa ruumiillisesti. Tyly oppitunti jatkuu; kärsivällisyys kasvaa hitaammin kuin kirjaimet.',
     ],
+    [
+      'Paavon häpeä',
+      'Juhani muistaa Jaakkolan Paavon. Morsian näki Paavoa kuritettavan lukupöydän alla ja pyörtyi. Juhanille lukemisen vaikeudessa on yhä saman häpeän maku.',
+    ],
   ],
   scenes: [
     {
@@ -60,7 +64,7 @@ export const chapter: Chapter = {
         ],
       },
       close:
-        'Kolmen päivän vartion ja Aapon kylämatkan jälkeen sotilastakki saa jäädä. Riista vähenee; veljet ryhtyvät viljelijöiksi ja tahtovat sittenkin oppia lukemaan.',
+        'Kolmen päivän vartion ja Aapon kylämatkan jälkeen sotilastakki saa jäädä. Kyöstin kautta kuuluu rovastin toive: oppisivatpa lukemaan. Riista vähenee. Nyt veljet tahtovat sekä pellon että aapisen.',
     },
     {
       id: 'opettaja',

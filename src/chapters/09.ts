@@ -6,15 +6,15 @@ export const chapter: Chapter = {
   tales: [
     [
       'Kiekko ja rykmentti',
-      'Kun lihoja ei noudeta kahteen päivään, veljet kantavat ne kotiin. Pidot jatkuvat kurraottelulla ja Eeron laululla Rajamäen rykmentistä. Lauria häiritsee meteli.',
+      'Kun lihoja ei noudeta kahteen päivään, veljet kantavat ne kotiin. Pidot jatkuvat kurraottelulla ja Eeron laululla Rajamäen rykmentistä. Lauri lähtee etsimään veistopuuta.',
     ],
     [
       'Myyrä ja aapinen',
-      'Lauri jää yksin. Unessa myyrä ja aapinen sekaantuvat toisiinsa. Aapinen palaa uniin vielä myöhemmin, toisessa muodossa.',
+      'Lauri etsii metsästä veistopuuta ja nukahtaa. Unessa hän on myyrä ja katsoo puusta, kun rovasti ja veljet lyövät punaisella aapisella kiekkoa häräntaljoilla. Myrsky vie pelaajat mennessään. Myöhemmin Lauri kertoo tämän unen veljilleen.',
     ],
     [
       'Kasakat ja laulu',
-      'Mäkelällä on oikea haaste, mutta viisikymmentä kasakkaa on hänen keksintöään. Kröönin laulu antaa Juhanille ajatuksen tervasta. Aapo ehdottaa viljaa, jota Viertola tarvitsee.',
+      'Mäkelällä on oikea haaste, mutta viisikymmentä kasakkaa on hänen keksintöään. Eeron laulu pikipalleroita kauppaavasta Mikosta antaa Juhanille ajatuksen tervasta. Aapo ehdottaa viljaa, jota Viertola tarvitsee.',
     ],
     [
       'Ilveksen jäljillä',
@@ -23,12 +23,26 @@ export const chapter: Chapter = {
   ],
   scenes: [
     {
+      id: 'kurra',
+      title: 'Kiekko karkuteillä',
+      place: 'field',
+      lead: 'Eero',
+      opening:
+        'Häränliha kiehuu padassa. Kuusi veljeä jakautuu kahteen joukkueeseen. Lauri menee metsään veistopuun hakuun. Häviäjien on syötävä kymmenen naulaa lihaa. Eero laulaa Rajamäen rykmentistä.',
+      objective: 'Lyö kurra veljesten sauvojen välistä. Kohdista lyönti aukkoon kahdesti.',
+      action: {
+        kind: 'kurra',
+      },
+      close:
+        'Eeron, Aapon ja Tuomaan puoli vie voiton. Hävinneet syövät häränlihaa, Juhani viimeisenä. Eeron laulussa kaupiteltu piki jää hänen mieleensä.',
+    },
+    {
       id: 'virtola',
       title: 'Velan mitta',
       place: 'farm',
       lead: 'Aapo',
       opening:
-        'Häränliha täyttää aitan. Mäkelä tuo haasteen ja puhuu kasakoista. Juhani ajattelee tervaa, Aapo hakee suunnitelmaa, joka kelpaisi Viertolan isännälle.',
+        'Mäkelällä on oikea haaste. Aapo erottaa kaksi asiaa: liha piti ottaa talteen, mutta se ei poista vastuuta häristä. Eeron eilinen laulu Mikon pikikaupasta tuo Juhanille ajatuksen tervasta.',
       objective: 'Neuvottele vahingosta ja muuta yhteinen velka työksi.',
       action: {
         kind: 'voices',

@@ -28,7 +28,10 @@ export const chapter: Chapter = {
           {
             prompt: 'Mäkelä odottaa vastausta lukkarilta karkaamiseen. Mitä voi luvata nyt?',
             options: [
-              ['Uusi opettaja', 'Juhani lupaa kysyä apua Männistöstä. Mäkelä suostuu odottamaan.'],
+              [
+                'Uusi opettaja',
+                'Juhani lupaa kysyä apua Männistöstä. Mäkelä vie sanan rovastille ja kehottaa pyytämään anteeksi.',
+              ],
               [
                 'Metsään tänään',
                 'Päämäärä ei vastaa rovastin kysymykseen. Tarvitaan myös lukusuunnitelma.',
@@ -37,7 +40,8 @@ export const chapter: Chapter = {
             accept: [0],
           },
           {
-            prompt: 'Nahkapeitturi kunnostaisi tilan. Millä hän pääsee työn alkuun?',
+            prompt:
+              'Mäkelän lähdettyä Juhani myöntää pelanneensa aikaa. Aapo epäilee metsään lähtöä mutta taipuu. Millä ehdoilla nahkapeitturi kunnostaisi Jukolan?',
             options: [
               ['Vuokra heti täytenä', 'Sauna puuttuu ja talo on päässyt rappiolle.'],
               [
@@ -54,19 +58,20 @@ export const chapter: Chapter = {
     },
     {
       id: 'hirsi',
-      title: 'Ensimmäinen hirsi',
+      title: 'Kivi nurkan alle',
       place: 'winter',
       lead: 'Lauri',
       opening:
         'Talvi kuluu enimmäkseen hiilimiilun majassa. Ennen muuttoa tarvitaan puuta ja perustuskiviä. Lauri katsoo jo tulevan pirtin nurkkaa.',
-      objective: 'Työnnä hirsi perustukselle. Kierrä sen taakse, kun haluat vaihtaa työntösuuntaa.',
+      objective:
+        'Työnnä perustuskivi pirtin tulevalle nurkalle. Kierrä sen taakse vaihtaaksesi suuntaa.',
       action: {
         kind: 'field',
         rows: ['.........', '....#....', '.@$......', '...#..1..', '.........'],
         clues: [
           {
             label: 'Perustus',
-            found: 'Hirsi asettuu paikoilleen. Tuomas ottaa vastaan raskaimman pään.',
+            found: 'Kivi vierii nurkan kohdalle. Hirret saavat vielä kuivua.',
           },
         ],
         rule: 'haul',

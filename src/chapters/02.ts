@@ -72,7 +72,8 @@ export const chapter: Chapter = {
         rule: 'danger',
         hazard: 'Tappelurinki',
       },
-      close: 'Toukolaiset perääntyvät. Timo laulaa oravan rauhasta kun joukko käy lukkarin ovelle.',
+      close:
+        'Juhani pakottaa kirjan vieneen toukolaisen suutelemaan aapista. Tappio ja nöyryytys jäävät kytemään. Timo laulaa oravan rauhasta kun joukko käy lukkarin ovelle.',
     },
   ],
 };

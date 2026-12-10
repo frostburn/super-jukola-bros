@@ -14,7 +14,7 @@ export const chapter: Chapter = {
     ],
     [
       'Nukkuvan osa',
-      'Lauri herää hetkeksi ukkoseen, luulee joutuvansa syvyyteen ja nukahtaa uudelleen. Hänelle säästetään pala lihaa. Vasta herättyään hän saa kuulla mitä tapahtui.',
+      'Lauri herää hetkeksi ukkoseen, luulee joutuvansa syvyyteen ja nukahtaa uudelleen. Hänelle säästetään pala lihaa. Herättyään hän päättelee näkemästään mitä on tapahtunut.',
     ],
   ],
   scenes: [
@@ -109,7 +109,8 @@ export const chapter: Chapter = {
           },
         ],
       },
-      close: 'Omistaja vaatii oikeutta. Kiveltä on päästy, mutta velka kulkee Impivaaraan asti.',
+      close:
+        'Isäntä uhkaa käräjillä. Aapo puolustaa veljiä: ahdingossa ei nähty muuta tietä. Kaksi veljeä jää vahtiin kerrallaan. Kahden vuorokauden kuluessa Viertola ei nouda lihojaan.',
     },
   ],
 };
